@@ -68,6 +68,16 @@ jobs:
           jq empty codex/display-dev/.codex-plugin/plugin.json
           jq empty codex/display-dev/.mcp.json
           jq empty .agents/plugins/marketplace.json
+          jq empty antigravity/.antigravity-plugin/plugin.json
+          jq empty antigravity/mcp_config.json
+
+      - name: Skill body fits Antigravity's load limit
+        # Antigravity loads only the first 24,000 bytes of a SKILL.md body
+        # (after frontmatter); `agy plugin validate --strict` fails above it.
+        run: |
+          body=$(awk 'BEGIN{n=0} /^---$/{n++; next} n>=2' display-dev/SKILL.md | wc -c | tr -d ' ')
+          echo "SKILL.md body: $body bytes (limit 24000)"
+          [ "$body" -le 24000 ]
 
       - name: Version equality across release metadata
         # Single source of truth is SKILL_VERSION in
@@ -93,6 +103,8 @@ jobs:
           check "$(grep -oE 'display-dev-claude-plugin@[0-9]+\.[0-9]+\.[0-9]+' claude/commands/feedback.md | sort -u | sed 's/.*@//')" claude/commands/feedback.md
           check "$(jq -r .version codex/display-dev/.codex-plugin/plugin.json)" codex/display-dev/.codex-plugin/plugin.json
           check "$(jq -r '.mcpServers["display-dev"].http_headers["X-Client-Source"]' codex/display-dev/.mcp.json | sed 's/.*@//')" codex/display-dev/.mcp.json
+          check "$(jq -r .version antigravity/.antigravity-plugin/plugin.json)" antigravity/.antigravity-plugin/plugin.json
+          check "$(jq -r '.mcpServers.display.headers["X-Client-Source"]' antigravity/mcp_config.json | sed 's/.*@//')" 'antigravity/mcp_config.json (X-Client-Source)'
           check "$(grep -oE 'display-dev-skill@[0-9]+\.[0-9]+\.[0-9]+' display-dev/SKILL.md | sort -u | sed 's/.*@//')" display-dev/SKILL.md
           exit $status
 
