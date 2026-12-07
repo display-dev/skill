@@ -60,6 +60,16 @@ expect_decision() {
 out="$(run_guard "$(bash_input 'dsp publish "secret report.html" --visibility public')")"
 expect_decision 'public dsp publish with a secret is denied' deny "$out"
 
+# A match near the beginning must remain a match when grep exits before a
+# large input has been consumed. With a pipe and pipefail, SIGPIPE from printf
+# can otherwise turn the successful match into a false negative.
+{
+  printf '<p>key: %s</p>\n' "$AWS_KEY"
+  printf '%262144s' ''
+} > "$WORK/large secret report.html"
+out="$(run_guard "$(bash_input 'dsp publish "large secret report.html" --visibility public')")"
+expect_decision 'public publish with an early secret in a large file is denied' deny "$out"
+
 out="$(run_guard "$(bash_input 'dsp --client-source x publish secret\ report.html --visibility=public')")"
 expect_decision 'flags before publish and escaped spaces still parse' deny "$out"
 
