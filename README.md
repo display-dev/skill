@@ -149,7 +149,7 @@ Full docs at [display.dev/docs/skill](https://display.dev/docs/skill).
 
 ## License
 
-MIT – see [LICENSE](./LICENSE). Bundles [jq 1.7.1](https://github.com/jqlang/jq) (MIT, © 2012 Stephen Dolan); full text in [`display-dev/bin/jq.LICENSE`](display-dev/bin/jq.LICENSE).
+MIT – see [LICENSE](./LICENSE). Bundles [jq 1.7.1](https://github.com/jqlang/jq) (MIT, © 2012 Stephen Dolan); full text in [`display-dev/scripts/jq.LICENSE`](display-dev/scripts/jq.LICENSE).
 
 ## Spaces tasks
 

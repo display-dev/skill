@@ -2,7 +2,7 @@
 
 ## What you edit, and what is generated
 
-- **Canonical skill content** lives under `display-dev/` (`SKILL.md`, `references/`, `scripts/`, `bin/`). Edit it here only.
+- **Canonical skill content** lives under `display-dev/` (`SKILL.md`, `references/`, `scripts/`). Edit it here only.
 - **Hand-authored metadata/config/docs** outside `display-dev/` is edited directly: the plugin manifests (`.claude-plugin/`, `codex/display-dev/.codex-plugin/`, `cursor/.cursor-plugin/`, `antigravity/.antigravity-plugin/`), the MCP configs (`codex/display-dev/.mcp.json`, `cursor/mcp.json`, `antigravity/mcp_config.json`), the marketplaces (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `.cursor-plugin/marketplace.json`), the Cursor plugin's `cursor/README.md` and logo, the Antigravity plugin's `antigravity/README.md` and logo, `README.md`, and this file.
 - **Claude Code plugin components** live under `claude/` and are edited directly: the `/display-dev:feedback` command (`claude/commands/`), the hooks (`claude/hooks/`), and their tests (`tests/claude-hooks.sh`). `.claude-plugin/plugin.json` points at them, so other hosts do not load them.
 - **Cursor plugin components** live under `cursor/`. `.cursor-plugin/marketplace.json` points Cursor at `cursor/`, and `cursor/.cursor-plugin/plugin.json` bundles the remote MCP server (`cursor/mcp.json`), the generated skill mount and the `/display-feedback` command. The command is generated from `claude/commands/feedback.md` by `bin/sync-cursor-command.sh`; edit the Claude command, never the Cursor copy.

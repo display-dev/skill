@@ -38,7 +38,7 @@ function parseTar(bytes) {
 
 async function expectedEntries(root) {
   const names = ['SKILL.md'];
-  for (const directory of ['scripts', 'bin', 'references']) {
+  for (const directory of ['scripts', 'references']) {
     for (const basename of (await readdir(path.join(root, directory))).sort()) {
       if (basename !== '.DS_Store') names.push(`${directory}/${basename}`);
     }
@@ -106,8 +106,8 @@ test('rejects links and nested entries instead of archiving unsafe entry types o
 
   await cp(canonicalRoot, path.join(temp, 'nested-source'), { recursive: true });
   const nestedSource = path.join(temp, 'nested-source');
-  await mkdir(path.join(nestedSource, 'bin', 'nested'));
-  await writeFile(path.join(nestedSource, 'bin', 'nested', 'tool'), 'unsafe');
+  await mkdir(path.join(nestedSource, 'scripts', 'nested'));
+  await writeFile(path.join(nestedSource, 'scripts', 'nested', 'tool'), 'unsafe');
   await assert.rejects(buildCandidate(nestedSource, path.join(temp, 'nested-output')), /regular file/);
 });
 
@@ -117,14 +117,50 @@ test('normalizes canonical executable and regular-file modes', async () => {
   await cp(canonicalRoot, source, { recursive: true });
   await chmod(path.join(source, 'SKILL.md'), 0o600);
   await chmod(path.join(source, 'scripts', 'publish.sh'), 0o700);
-  await chmod(path.join(source, 'bin', 'jq-linux-amd64'), 0o711);
-  await chmod(path.join(source, 'bin', 'jq.LICENSE'), 0o640);
+  await chmod(path.join(source, 'scripts', 'jq-linux-amd64'), 0o711);
+  await chmod(path.join(source, 'scripts', 'jq.LICENSE'), 0o640);
   const result = await buildCandidate(source, path.join(temp, 'output'));
   const parsed = parseTar(gunzipSync(result.archive));
   assert.equal(parsed.find(({ name }) => name === 'SKILL.md').mode, 0o644);
   assert.equal(parsed.find(({ name }) => name === 'scripts/publish.sh').mode, 0o755);
-  assert.equal(parsed.find(({ name }) => name === 'bin/jq-linux-amd64').mode, 0o755);
-  assert.equal(parsed.find(({ name }) => name === 'bin/jq.LICENSE').mode, 0o644);
+  assert.equal(parsed.find(({ name }) => name === 'scripts/jq-linux-amd64').mode, 0o755);
+  assert.equal(parsed.find(({ name }) => name === 'scripts/jq.LICENSE').mode, 0o644);
+});
+
+test('Antigravity anonymous publish works with Marketplace modes and no system jq', async (t) => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), 'display-antigravity-package-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const source = path.join(temp, 'skill');
+  await cp(path.join(repositoryRoot, 'antigravity', 'skills', 'display-dev'), source, { recursive: true });
+
+  // Model Marketplace permissions: helpers under scripts/ remain executable;
+  // other bundled files do not inherit executable bits from the git checkout.
+  for (const entry of await readdir(source, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const file = path.join(entry.parentPath, entry.name);
+    const relative = path.relative(source, file);
+    await chmod(file, relative.startsWith(`scripts${path.sep}`) ? 0o755 : 0o644);
+  }
+
+  const tools = path.join(temp, 'tools');
+  const home = path.join(temp, 'home');
+  await mkdir(tools);
+  await mkdir(home);
+  // Supply only the helper's shell utilities: neither system jq nor dsp can
+  // mask a broken bundled-jq path, and curl is a recording test double.
+  for (const command of ['dirname', 'uname', 'tail', 'sed', 'basename']) {
+    await symlink(`/usr/bin/${command}`, path.join(tools, command));
+  }
+  await symlink('/bin/bash', path.join(tools, 'bash'));
+  await cp(path.join(repositoryRoot, 'tests', 'fixtures', 'anonymous', 'curl'), path.join(tools, 'curl'));
+  const report = path.join(temp, 'sample report.html');
+  const curlArgs = path.join(temp, 'curl-args');
+  await writeFile(report, '<h1>Sample report</h1>\n');
+  const env = { ...process.env, HOME: home, PATH: tools, FAKE_CURL_ARGS: curlArgs };
+  delete env.DISPLAYDEV_API_KEY;
+  const { stdout } = await execFileAsync('/bin/bash', [path.join(source, 'scripts', 'publish.sh'), report], { env });
+  assert.equal(JSON.parse(stdout).shortId, 'abc12345');
+  assert.ok((await readFile(curlArgs, 'utf8')).split('\n').includes(`file=@${report}`));
 });
 
 test('rejects names that do not fit the ustar name field', async () => {
