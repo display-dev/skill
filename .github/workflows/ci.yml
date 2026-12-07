@@ -47,9 +47,10 @@ jobs:
         run: chmod +x bin/sync-mounts.sh
 
       - name: Generated mounts match canonical (placeholders resolved)
-        # Covers all five generated skill mounts (skills / hermes / pi /
-        # codex / cursor) and the derived Cursor feedback command, plus the no-unresolved-{{...}} and frontmatter-field-set
-        # assertions the transformer runs in --check mode.
+        # Covers all six generated skill mounts (skills / hermes / pi /
+        # codex / cursor / antigravity) and the derived Cursor feedback command,
+        # plus the no-unresolved-{{...}} and frontmatter-field-set assertions
+        # the transformer runs in --check mode.
         run: bin/sync-mounts.sh --check
 
       - name: Bundled Visualize matches its pinned release

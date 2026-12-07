@@ -234,6 +234,8 @@ or delete them as part of routine publishing.
 - `display-dev/SKILL.md` (every embedded `display-dev-skill@<version>` attribution literal)
 - `codex/display-dev/.codex-plugin/plugin.json`
 - `codex/display-dev/.mcp.json` (the `display-dev-codex-plugin@<version>` suffix in `X-Client-Source`)
+- `antigravity/.antigravity-plugin/plugin.json`
+- `antigravity/mcp_config.json` (the `display-dev-antigravity-plugin@<version>` suffix in `X-Client-Source`)
 - `.claude-plugin/plugin.json` `mcpServers` (the `display-dev-claude-plugin@<version>` suffix in `X-Client-Source`)
 - `claude/commands/feedback.md` (every `display-dev-claude-plugin@<version>` literal; run `bin/sync-mounts.sh` afterwards to regenerate `cursor/commands/display-feedback.md`)
 
