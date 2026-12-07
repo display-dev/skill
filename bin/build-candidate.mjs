@@ -112,10 +112,12 @@ export async function buildCandidate(sourcePath, outputPath) {
   const entries = [
     { name: 'SKILL.md', mode: 0o644, bytes: await readFile(skillPath) },
     ...(await collectDirectory(sourceRoot, 'scripts')),
-    ...(await collectDirectory(sourceRoot, 'bin')),
   ];
-  if ((await readdir(sourceRoot)).includes('references')) {
-    entries.push(...await collectDirectory(sourceRoot, 'references'));
+  const sourceNames = await readdir(sourceRoot);
+  for (const directory of ['bin', 'references']) {
+    if (sourceNames.includes(directory)) {
+      entries.push(...await collectDirectory(sourceRoot, directory));
+    }
   }
   entries.sort((left, right) => Buffer.compare(Buffer.from(left.name), Buffer.from(right.name)));
 

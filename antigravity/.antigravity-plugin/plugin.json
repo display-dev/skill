@@ -1,0 +1,32 @@
+{
+  "name": "display-dev",
+  "displayName": "Display.dev",
+  "version": "0.11.0",
+  "description": "The docs workspace for agents and people. Ask Antigravity to publish a doc as HTML or Markdown, and work on it with your team and clients: they comment on the page, and the agent updates the doc at the same URL.",
+  "author": {
+    "name": "Display",
+    "email": "hey@display.dev",
+    "url": "https://display.dev"
+  },
+  "homepage": "https://display.dev/docs/mcp-server",
+  "repository": "https://github.com/display-dev/skill",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "category": "Productivity",
+  "keywords": [
+    "display",
+    "docs",
+    "publish",
+    "share",
+    "markdown",
+    "html",
+    "comments",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "suggestedPrompts": [
+    "Publish this report to Display and give me the link.",
+    "Read the open comments on my Display doc and apply them.",
+    "Share this doc with my team on Display."
+  ]
+}

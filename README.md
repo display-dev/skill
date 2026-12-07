@@ -36,7 +36,11 @@ Then open Codex `/plugins`, install **display.dev**, and complete MCP OAuth when
 
 The Cursor plugin lives in [`cursor/`](cursor/). It bundles the skill, the remote MCP server (`https://api.display.dev/v1/mcp`) and a `/display-feedback` command for reviewer comments. Sign in through OAuth when Cursor prompts you. See [`cursor/README.md`](cursor/README.md) for install steps.
 
-Works across Claude Code, Cursor, Codex, OpenCode, Hermes, and Pi.
+### Antigravity – plugin (skill + bundled MCP server)
+
+The Antigravity plugin lives in [`antigravity/`](antigravity/). It bundles the skill and the remote MCP server (`https://api.display.dev/v1/mcp`). Sign in through OAuth when Antigravity prompts you. See [`antigravity/README.md`](antigravity/README.md) for install steps.
+
+Works across Claude Code, Cursor, Codex, Antigravity, OpenCode, Hermes, and Pi.
 
 ## What you get
 
@@ -145,7 +149,7 @@ Full docs at [display.dev/docs/skill](https://display.dev/docs/skill).
 
 ## License
 
-MIT – see [LICENSE](./LICENSE). Bundles [jq 1.7.1](https://github.com/jqlang/jq) (MIT, © 2012 Stephen Dolan); full text in [`display-dev/bin/jq.LICENSE`](display-dev/bin/jq.LICENSE).
+MIT – see [LICENSE](./LICENSE). Bundles [jq 1.7.1](https://github.com/jqlang/jq) (MIT, © 2012 Stephen Dolan); full text in [`display-dev/scripts/jq.LICENSE`](display-dev/scripts/jq.LICENSE).
 
 ## Spaces tasks
 

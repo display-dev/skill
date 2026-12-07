@@ -51,7 +51,7 @@ find_secret() {
   local data entry
   data="$(cat)"
   for entry in "${SECRET_PATTERNS[@]}"; do
-    if printf '%s' "$data" | LC_ALL=C grep -qE -- "${entry#*|}"; then
+    if LC_ALL=C grep -qE -- "${entry#*|}" <<< "$data"; then
       printf '%s' "${entry%%|*}"
       return 0
     fi

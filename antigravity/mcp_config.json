@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "display": {
+      "serverUrl": "https://api.display.dev/v1/mcp",
+      "headers": {
+        "X-Client-Source": "display-dev-antigravity-plugin@0.11.0"
+      }
+    }
+  }
+}

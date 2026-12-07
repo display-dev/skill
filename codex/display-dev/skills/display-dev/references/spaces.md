@@ -105,7 +105,7 @@ Check the result for each file. After an uncertain result, keep the exact inputs
 
 ## Read, search, edit, and download
 
-Use `get_file` for metadata, `read_file` for bounded UTF-8 source, and `search_file` for literal text in one saved revision. Cross-file `search` follows the Spaces search guidance in the entrypoint. Preserve opaque revision IDs and continuation offsets. Do not pass native IDs to legacy `short_id`, numbered `version`, or `--in` selectors.
+Use `get_file` for metadata, `read_file` for bounded UTF-8 source, and `search_file` for literal text in one saved revision. For cross-file `search`, read `references/spaces-search.md` first. Preserve opaque revision IDs and continuation offsets. Do not pass native IDs to legacy `short_id`, numbered `version`, or `--in` selectors.
 
 For one unique literal replacement, use `edit_file` with the exact old and new text, the explicit `base_revision`, and `idempotency_key`. CLI uses `dsp file edit <fileId> --base-revision <revisionId> --idempotency-key <requestKey> --old <text> --new <text>`. For a complete replacement, use `update_file` with the same explicit precondition and a supported source. Read the source first; never substitute a newer base automatically.
 

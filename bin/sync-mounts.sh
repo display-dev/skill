@@ -6,6 +6,7 @@
 #                                             built on Pi, e.g. OpenClaw)
 #   codex/display-dev/skills/display-dev/   — Codex plugin
 #   cursor/skills/display-dev/              — Cursor plugin
+#   antigravity/skills/display-dev/         — Antigravity plugin
 #
 # It also derives the Cursor plugin's /display-feedback command from the
 # Claude plugin's feedback command (bin/sync-cursor-command.sh).

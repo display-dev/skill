@@ -16,18 +16,20 @@ API_URL="https://api.display.dev"
 # Resolve the bundled jq binary for the current platform. The skill
 # ships statically-linked jq 1.7.1 binaries for the five common
 # platforms (macOS/Linux on amd64/arm64 plus Windows amd64) — see
-# bin/jq-* and the SHA-verified manifest at
+# scripts/jq-* and the SHA-verified manifest at
 # https://github.com/jqlang/jq/releases/tag/jq-1.7.1. Falls through to
 # a system jq on PATH if no bundled binary matches the current host
 # (BSD, Alpine on ARM, NixOS, etc).
+# Keep the binaries under scripts/ so Antigravity Marketplace bundles
+# preserve their executable permissions.
 SKILL_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
 JQ=""
 case "$(uname -s)/$(uname -m)" in
-  Darwin/arm64)              JQ="$SKILL_ROOT/bin/jq-macos-arm64" ;;
-  Darwin/x86_64)             JQ="$SKILL_ROOT/bin/jq-macos-amd64" ;;
-  Linux/x86_64|Linux/amd64)  JQ="$SKILL_ROOT/bin/jq-linux-amd64" ;;
-  Linux/aarch64|Linux/arm64) JQ="$SKILL_ROOT/bin/jq-linux-arm64" ;;
-  MINGW*/*|MSYS*/*|CYGWIN*/*) JQ="$SKILL_ROOT/bin/jq-windows-amd64.exe" ;;
+  Darwin/arm64)              JQ="$SKILL_ROOT/scripts/jq-macos-arm64" ;;
+  Darwin/x86_64)             JQ="$SKILL_ROOT/scripts/jq-macos-amd64" ;;
+  Linux/x86_64|Linux/amd64)  JQ="$SKILL_ROOT/scripts/jq-linux-amd64" ;;
+  Linux/aarch64|Linux/arm64) JQ="$SKILL_ROOT/scripts/jq-linux-arm64" ;;
+  MINGW*/*|MSYS*/*|CYGWIN*/*) JQ="$SKILL_ROOT/scripts/jq-windows-amd64.exe" ;;
 esac
 if [[ -z "$JQ" || ! -x "$JQ" ]]; then
   JQ="$(command -v jq 2>/dev/null || true)"
