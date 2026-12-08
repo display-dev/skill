@@ -47,6 +47,14 @@ notification kind and receipt admission time. Archive also marks current
 activity read. If a broad write has an uncertain result, relist before deciding
 whether the user wants to include activity that arrived since the first call.
 
+Lists and unread counts exclude notifications for files in Trash or sources the
+person can no longer access. This applies to every status, including Archive
+and All. Restoring access can return the same notifications with their
+existing read and archive state. Failure to fetch preview bytes does not hide
+an authorized notification. Owned activity handles can still return redacted
+activities and permit read/archive actions. Unfiltered bulk read also marks
+hidden receipts read. Do not infer its scope from the visible list.
+
 ## Change notification preferences
 
 | Task | MCP tool | Installed CLI |
