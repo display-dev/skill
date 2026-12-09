@@ -145,6 +145,11 @@ Install the official CLI only with user approval. Skill helpers never download a
 
 ## Documentation
 
+When connected MCP advertises `search_docs`, the skill uses it for Display
+setup, permissions, tool usage, and troubleshooting. Results link to public
+product docs. The skill uses the public docs as its fallback when lookup is
+unavailable. Files remain under `search`.
+
 Full docs at [display.dev/docs/skill](https://display.dev/docs/skill).
 
 ## License

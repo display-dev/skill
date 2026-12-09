@@ -1,7 +1,7 @@
 {
   "name": "display-dev",
   "displayName": "Display.dev",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "The docs workspace for agents and people. Ask Antigravity to publish a doc as HTML or Markdown, and work on it with your team and clients: they comment on the page, and the agent updates the doc at the same URL.",
   "author": {
     "name": "Display",

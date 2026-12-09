@@ -1,6 +1,6 @@
 {
   "name": "display-dev",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "Publish, find, edit, and share HTML or Markdown documents with access controls.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
