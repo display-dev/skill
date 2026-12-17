@@ -4,9 +4,10 @@ Check `isError` first. If output validation fails after a write, read the
 current state before retrying. The write may have succeeded.
 
 Use the advertised `outputSchema` and `structuredContent`. If your host
-shows only text, parse the first JSON block once. Bounded, unpaginated lists such
-as `list_email_domains` return arrays. Paginated lists return an object
-with page data and cursor metadata. Older clients can wrap an array or string in
+shows only text, parse the first text block as JSON once. Bounded,
+unpaginated lists such as `list_email_domains` return arrays. Paginated
+lists return an object with page data and cursor metadata. On older
+protocol versions, an array or string can arrive wrapped in
 `structuredContent.result`. Local MCP `export` returns a JSON string.
 Older tools without an output schema can return raw source instead.
 
