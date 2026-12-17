@@ -77,6 +77,30 @@ own machine, ask the user to approve installing the official CLI (see “Create
 or sign in to a display.dev account”); otherwise use authorized bundled
 remote-MCP OAuth when available. Never download or execute a runtime CLI automatically.
 
+## Read MCP results
+
+Check `isError` first. If output validation fails after a write, read the
+current state before retrying. The write may have succeeded.
+
+Use the advertised `outputSchema` and `structuredContent`. If your host
+shows only text, parse the first JSON block once. Bounded, unpaginated lists such
+as `list_email_domains` return arrays. Paginated lists return an object
+with page data and cursor metadata. Older clients can wrap an array or string in
+`structuredContent.result`. Local MCP `export` returns a JSON string.
+Older tools without an output schema can return raw source instead.
+
+Both copies must fit in one 10 MiB local MCP message. Allow just under
+5 MiB for plain source. Escaping can lower that limit. If a result is too
+large (`request_failed`), keep the session open. Use the same account and
+target. Check local CLI access before using it.
+
+- For the full source, use `dsp export <shortId>[@<version>]`. Add
+  `--format markdown` for Markdown conversion. Use `read` for original source ranges.
+- For artifact comments, use `dsp comment list --artifact <shortId>` with
+  the same filters. For metadata, use `dsp get-metadata <shortId>`.
+- For Spaces files, page MCP `list_comments` with `file_id`, `limit` and
+  `cursor`. Short IDs do not support paging.
+
 ## Find help with Display
 
 Use advertised MCP `search_docs` for Display setup, permissions, tool usage,
@@ -146,7 +170,7 @@ publish_displaydev_anonymous() {
 
   curl -sS -X POST 'https://api.display.dev/v1/public/artifacts' \
     -H 'X-Client-Type: cli' \
-    -H 'X-Client-Source: display-dev-skill@0.11.1' \
+    -H 'X-Client-Source: display-dev-skill@0.11.2' \
     -F "file=@$file"
 }
 
@@ -177,8 +201,8 @@ Use the helper when present:
 Or use the installed CLI directly:
 
 ```bash
-dsp publish --client-source display-dev-skill@0.11.1 "/absolute/path/draft.html" --name "Q1 draft"
-dsp publish --client-source display-dev-skill@0.11.1 "/absolute/path/report.html" --name "Q1 report" --visibility company
+dsp publish --client-source display-dev-skill@0.11.2 "/absolute/path/draft.html" --name "Q1 draft"
+dsp publish --client-source display-dev-skill@0.11.2 "/absolute/path/report.html" --name "Q1 report" --visibility company
 ```
 
 Authenticated output prints the canonical artifact URL. Report that exact URL;
@@ -268,7 +292,7 @@ ask for, read, or relay the sign-in code. Tell the user to run this in their
 own terminal:
 
 ```text
-dsp login --client-source display-dev-skill@0.11.1
+dsp login --client-source display-dev-skill@0.11.2
 ```
 
 The CLI asks for the email address and then for the six-digit code it emails;
@@ -308,8 +332,8 @@ Use only the audience the user requested:
 ./scripts/share.sh <shortId> --add-users "alice@example.com,bob@example.com"
 
 # Direct installed-CLI equivalents:
-dsp share --client-source display-dev-skill@0.11.1 <shortId> --visibility company
-dsp share --client-source display-dev-skill@0.11.1 <shortId> --add-users "alice@example.com,bob@example.com"
+dsp share --client-source display-dev-skill@0.11.2 <shortId> --visibility company
+dsp share --client-source display-dev-skill@0.11.2 <shortId> --add-users "alice@example.com,bob@example.com"
 ```
 
 Private is available to user-scoped callers. Service keys and
@@ -340,7 +364,7 @@ operation key.
 Use the installed CLI when MCP `make_copy` is unavailable:
 
 ```bash
-dsp make-copy --client-source display-dev-skill@0.11.1 <shortId>[@<version>] \
+dsp make-copy --client-source display-dev-skill@0.11.2 <shortId>[@<version>] \
   --name "Copy of Q1 report" --visibility company \
   --share reviewer@example.com --json
 ```
@@ -384,11 +408,11 @@ Use the authorized MCP tools when they are registered:
 Installed-CLI equivalents are:
 
 ```bash
-dsp list --client-source display-dev-skill@0.11.1
-dsp search --client-source display-dev-skill@0.11.1 "quarterly"
-dsp get-metadata --client-source display-dev-skill@0.11.1 <shortId>
-dsp search --client-source display-dev-skill@0.11.1 "exact text" --in <shortId>@<version>
-dsp read --client-source display-dev-skill@0.11.1 <shortId>@<version> --offset <bytes> --limit <bytes>
+dsp list --client-source display-dev-skill@0.11.2
+dsp search --client-source display-dev-skill@0.11.2 "quarterly"
+dsp get-metadata --client-source display-dev-skill@0.11.2 <shortId>
+dsp search --client-source display-dev-skill@0.11.2 "exact text" --in <shortId>@<version>
+dsp read --client-source display-dev-skill@0.11.2 <shortId>@<version> --offset <bytes> --limit <bytes>
 ```
 
 Use `get_metadata` or `dsp get-metadata`, not the removed `get` interface or
@@ -411,7 +435,7 @@ edit { short_id, base_version, old_text, new_text }
 Or use the installed CLI:
 
 ```bash
-dsp edit --client-source display-dev-skill@0.11.1 <shortId> \
+dsp edit --client-source display-dev-skill@0.11.2 <shortId> \
   --base-version <version> --old "exact old text" --new "replacement text"
 ```
 
@@ -441,7 +465,7 @@ Watch with the packaged stream helper when present:
 Or list through the installed CLI:
 
 ```bash
-dsp comment --client-source display-dev-skill@0.11.1 list --artifact <shortId> --status all
+dsp comment --client-source display-dev-skill@0.11.2 list --artifact <shortId> --status all
 ```
 
 Keep the complete returned `anchor` and `createdOnVersion` with each thread.
@@ -471,7 +495,7 @@ publish the same artifact with optimistic concurrency:
 ```bash
 ./scripts/publish.sh "/exact/source/path.html" --id <shortId> --base-version <version>
 # or:
-dsp publish --client-source display-dev-skill@0.11.1 "/exact/source/path.html" --id <shortId> --base-version <version>
+dsp publish --client-source display-dev-skill@0.11.2 "/exact/source/path.html" --id <shortId> --base-version <version>
 ```
 
 Then reply to or resolve only that artifact's thread:
@@ -481,8 +505,8 @@ Then reply to or resolve only that artifact's thread:
 ./scripts/thread-resolve.sh --root <rootCommentId>
 
 # Direct installed-CLI equivalents:
-dsp comment --client-source display-dev-skill@0.11.1 add --artifact <shortId> --parent <rootCommentId> --body "Addressed in vN."
-dsp thread --client-source display-dev-skill@0.11.1 resolve <rootCommentId>
+dsp comment --client-source display-dev-skill@0.11.2 add --artifact <shortId> --parent <rootCommentId> --body "Addressed in vN."
+dsp thread --client-source display-dev-skill@0.11.2 resolve <rootCommentId>
 ```
 
 On a version conflict, inspect the newly current version with `get_metadata`,
