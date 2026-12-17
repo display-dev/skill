@@ -4,7 +4,7 @@ description: >
   Publish HTML/Markdown to Display, or work with Spaces files and folders.
   Use for publishing, sharing, browsing, sorting, search, bounded reads, exact edits,
   Word import, destination previews, document templates, uploads/downloads, history, Trash, access requests,
-  Shared-Space management, key access, member deactivation, comments, watches,
+  Shared-Space management, key access, member deactivation, comments, annotation screenshots, watches,
   Inbox, notification preferences, Following, signup/claim, header visibility, or company domains.
   Triggers include "publish this", "share with the org", "find a file",
   "import Word", "create a folder", "edit this passage", "inspect file history",
