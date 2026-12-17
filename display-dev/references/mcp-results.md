@@ -3,17 +3,20 @@
 Check `isError` first. If output validation fails after a write, read the
 current state before retrying. The write may have succeeded.
 
-Use the advertised `outputSchema` and `structuredContent`. If your host
+For tools with an `outputSchema`, use `structuredContent`. If your host
 shows only text, parse the first text block as JSON once. Bounded,
 unpaginated lists such as `list_email_domains` return arrays. Paginated
 lists return an object with page data and cursor metadata. On older
 protocol versions, an array or string can arrive wrapped in
 `structuredContent.result`. Local MCP `export` returns a JSON string.
-Older tools without an output schema can return raw source instead.
+
+Older local tools without an output schema can return different shapes.
+CLI 0.65.0 returns `{ "data": [...] }` for `list_email_domains` and raw
+source for `export`.
 
 The structured result and its JSON text copy must fit in one 10 MiB local
-MCP message. Allow just under
-5 MiB for plain source. Escaping can lower that limit. If a result is too
+MCP message. Allow just under 5 MiB for plain source.
+Escaping can lower that limit. If a result is too
 large (`request_failed`), keep the session open. Use the same account and
 target. Check local CLI access before using it. Keep large results out of
 the conversation. Save CLI output only in an authorized location.
