@@ -13,11 +13,11 @@ file, but does not make its parent folder a match.
 | Find files only | `{"query":"call notes","kind":"file"}` | `dsp search "call notes" --kind file` |
 | Browse folders, newest first | `{"kind":"folder"}` | `dsp search --kind folder` |
 
-Check the active MCP input schema or `dsp search --help` before using filters.
+Check the active MCP input schema or `dsp search --help` before searching.
 Older clients can silently drop unsupported inputs. If `kind` or another
-required filter is missing, refresh tool discovery or use an authorized
-connection that supports it. Otherwise report the required client update.
-Ask before updating the CLI. Never drop a requested filter to retry a search.
+required filter is missing, refresh MCP tool discovery where available.
+If the client still lacks the filter, stop and report the required update.
+Never drop a filter or switch organizations to retry. Ask before updating the CLI.
 
 To search **inside** a folder, pass its ID as `location_id` (`--location-id`).
 This searches descendants and excludes the folder itself. Use up to 20
@@ -62,10 +62,15 @@ without a cursor, narrow the search.
 
 ## Keep the same access scope
 
-Check for `organization_id` in local MCP or `--organization-id` in CLI help
-before selecting an organization. Hosted MCP stays bound to its authenticated
-organization. An organization ID never widens access. Service keys require
-eligible named Shared-Space grants and do not inherit their creator's access.
+When the user specifies an organization, check for `organization_id` in
+local MCP or `--organization-id` in CLI help. If the selector is missing,
+stop and report the required client update. Never search the default
+organization instead. Hosted MCP can search only its authenticated
+organization. If you cannot confirm it matches the requested organization,
+stop before searching.
+
+An organization ID never widens access. Service keys require eligible named
+Shared-Space grants and do not inherit their creator's access.
 
 Keep errors in the selected Spaces context. Never infer legacy mode from an
 error or pass native IDs to the numbered legacy `--in` or `short_id` workflow.
