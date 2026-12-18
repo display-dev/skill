@@ -54,6 +54,7 @@ Once installed, your assistant picks up the skill on phrasings like:
 - "publish a report" / "share a dashboard" / "publish Markdown"
 - "publish the large HTML file generated in code execution"
 - "list my artifacts" / "find the quarterly report"
+- "find the Meeting notes folder"
 - "read this artifact" / "search inside this artifact"
 - "change this passage in the published report"
 - "make a copy of this artifact" / "duplicate version 3"
@@ -148,7 +149,7 @@ Install the official CLI only with user approval. Skill helpers never download a
 When connected MCP advertises `search_docs`, the skill uses it for Display
 setup, permissions, tool usage, and troubleshooting. Results link to public
 product docs. The skill uses the public docs as its fallback when lookup is
-unavailable. Files remain under `search`.
+unavailable. Use `search` for files and folders in Spaces.
 
 Full docs at [display.dev/docs/skill](https://display.dev/docs/skill).
 
