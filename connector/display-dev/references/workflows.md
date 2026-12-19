@@ -1,0 +1,64 @@
+# Choose the workflow for this item
+
+Keep Spaces file IDs and revisions separate from artifact short IDs and
+numbered versions. Never retry a denial through another tool or account.
+If a required tool is missing, explain what the connection allows.
+
+## Publish HTML or Markdown
+
+Use the exact source the user selected. Never publish a partial document
+or a local path as its contents. Keep private work private. Get explicit
+approval before widening access, including through a folder or Space.
+
+- For Spaces, call `preview_file_creation` with the intended destination
+  and grants. Check inherited access too. For a private file, use My Space
+  with no extra grants. Stop if the preview differs from the request.
+  Call `create_file` with the same destination and grants, the filename,
+  content type, a stable `idempotency_key` and one source.
+- For an artifact, use `publish`. Set `format` only for inline creation. Use `private` for personal
+  access and invitations. Use `company` or `public` only when requested.
+  Share only with people the user named. If this account cannot publish to
+  the requested audience, stop.
+
+For small sources, pass `content`. For larger files, use `create_upload`
+only if the host can send the exact bytes with the returned headers to the
+supplied upload URL. Follow the tool's requirements for size, media type
+and digest. Treat `upload_id` as a bearer token. Use it only for that upload
+and its matching write. Keep it, the URL and headers out of replies, logs,
+files and unrelated tools. Pass `upload_id` instead of `content`. Omit
+`format` for staged publishing. If the host cannot transfer
+the file, ask the user to upload it in Display and provide its link.
+Return the saved URL from Display. Never construct one from an ID.
+
+## Find and read
+
+Use `search` for items and `search_docs` for Display help. Preserve the
+organization and filters across pages. Check each result's kind. A folder
+match does not prove what a file contains. Ask which item to use if several
+match. Keep the revision fixed while reading ranges.
+
+- For Spaces, use `get_file`, then `search_file` or `read_file`.
+- For artifacts, use `get_metadata`, then `search` with `short_id` for
+  literal text or `read` with the saved version for source ranges.
+
+## Revise from comments
+
+1. Read `list_comments` on the original item. Follow the returned cursor
+   when present. In Spaces, read each relevant thread's replies separately
+   with `list_comments`, `file_id` and `thread_id`. Page through replies
+   with the same filters. Keep root comment IDs and original anchors. Check
+   each requested correction against the current source.
+2. For one unique passage, use `edit_file` with `base_revision` in Spaces,
+   or `edit` with `base_version` for an artifact. For a full replacement,
+   read the complete source first. Use `update_file` with the same file ID
+   and base revision, or `publish` with the original `short_id` and base
+   version. Keep access settings unchanged.
+3. Keep the same idempotency key and exact inputs for a retry of the same
+   native operation. On a stale base, read the new source and reconcile
+   the change. Never just substitute the latest revision. On an uncertain
+   result, inspect history and source before another write. Stop if you
+   cannot tell whether it succeeded.
+4. Read back the saved revision. Check the correction, original link and
+   audience. Reply with `add_comment` and the root `parent_id` only on
+   threads the change addressed. Resolve threads only when requested.
+   Summarize the changes and list any feedback that still needs a decision.

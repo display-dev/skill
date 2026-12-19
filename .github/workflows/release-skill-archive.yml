@@ -52,7 +52,7 @@ jobs:
 
       - name: Validate packaging and standalone instructions
         run: |
-          node --test tests/archive-candidate.test.mjs tests/standalone.test.mjs tests/release-metadata.test.mjs
+          node --test tests/archive-candidate.test.mjs tests/standalone.test.mjs tests/connector.test.mjs tests/release-metadata.test.mjs
           bash tests/run.sh
 
       - name: Compute identifiers
