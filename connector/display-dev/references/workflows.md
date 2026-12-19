@@ -37,7 +37,9 @@ organization and filters across pages. Check each result's kind. A folder
 match does not prove what a file contains. Ask which item to use if several
 match. Keep the revision fixed while reading ranges.
 
-- For Spaces, use `get_file`, then `search_file` or `read_file`.
+- For a Spaces folder, pass its ID as `folder_id` to `list_folder_contents`.
+  Never send a folder ID to a file reader.
+- For a Spaces file, use `get_file`, then `search_file` or `read_file`.
 - For artifacts, use `get_metadata`, then `search` with `short_id` for
   literal text or `read` with the saved version for source ranges.
 
