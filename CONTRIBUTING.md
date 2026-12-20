@@ -22,6 +22,25 @@ provider-substitution machinery, but current mounts receive the same canonical
 bytes and modes. Reintroducing provider placeholders would change this release
 invariant and requires an explicit design change plus matching CI updates.
 
+## Connector edition
+
+Edit the hosted MCP skill in `connector/display-dev/`. Keep its entrypoint
+and workflow reference in sync with the installed skill's publishing,
+search and revision rules. This edition uses connected tools only. Keep
+scripts, local setup and permission declarations out of it.
+
+Run `node --test tests/connector.test.mjs`. From a clean, committed checkout,
+run `node bin/build-connector.mjs` to print the pinned JSON export. Review
+the source revision, manifest and both files together before updating the
+server bundle. The server ships its own copy. The installed skill archive
+and standalone download use the original `display-dev/` tree.
+
+Before deploying the bundle, verify that `main` contains its `sourceSha`.
+Use a merge commit to preserve a revision you already exported. If you
+squash or rebase the PR, export again from the merged revision on `main`.
+Compare the files and manifest with the reviewed export before updating
+the server bundle and its source link.
+
 ## Conditional references and standalone delivery
 
 Keep common decisions and authority boundaries in `display-dev/SKILL.md`.
