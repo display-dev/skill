@@ -52,3 +52,23 @@ test('rejects broken references, executable content and files outside the connec
   symlinkSync(entry, ref);
   assert.throws(() => buildConnector(dir), /Invalid connector file/);
 });
+
+test('keeps inline and staged source fields separate for Spaces creates and replacements', () => {
+  const guide = buildConnector().files['references/workflows.md'];
+  const section = guide.split('## Find and read')[0];
+  assert.match(section, /`create_file` and `update_file`/);
+  const fields = (row) => {
+    const line = section.split('\n').find((line) => line.startsWith('| ' + row + ' |'));
+    assert.ok(line, 'Missing source fields for ' + row);
+    return [...line.matchAll(/`(\w+)`/g)].map((match) => match[1]).sort();
+  };
+  assert.deepEqual(fields('Inline'), ['content', 'content_type', 'filename']);
+  assert.deepEqual(fields('Staged'), ['upload_id']);
+  assert.match(section, /Omit `content`, `filename` and `content_type`/);
+});
+
+test('requires a separate idempotency key for each Spaces create, replacement, edit and reply', () => {
+  const guide = buildConnector().files['references/workflows.md'].replace(/\s+/g, ' ');
+  assert.match(guide, /new `idempotency_key` for each create, replacement, edit or comment reply/);
+  assert.match(guide, /same (?:`idempotency_key`|idempotency key) and exact inputs/);
+});

@@ -13,21 +13,33 @@ approval before widening access, including through a folder or Space.
 - For Spaces, call `preview_file_creation` with the intended destination
   and grants. Check inherited access too. For a private file, use My Space
   with no extra grants. Stop if the preview differs from the request.
-  Call `create_file` with the same destination and grants, the filename,
-  content type, a stable `idempotency_key` and one source.
-- For an artifact, use `publish`. Set `format` only for inline creation. Use `private` for personal
-  access and invitations. Use `company` or `public` only when requested.
+  Call `create_file` with the same destination and grants. Choose one
+  source from the table below.
+- For an artifact, use `publish`. Pass `content` for inline source. Set `format`
+  only for inline creation. Use `private` for personal access and invitations.
+  Use `company` or `public` only when requested.
   Share only with people the user named. If this account cannot publish to
   the requested audience, stop.
 
-For small sources, pass `content`. For larger files, use `create_upload`
-only if the host can send the exact bytes with the returned headers to the
-supplied upload URL. Follow the tool's requirements for size, media type
-and digest. Treat `upload_id` as a bearer token. Use it only for that upload
-and its matching write. Keep it, the URL and headers out of replies, logs,
-files and unrelated tools. Pass `upload_id` instead of `content`. Omit
-`format` for staged publishing. If the host cannot transfer
-the file, ask the user to upload it in Display and provide its link.
+In Spaces, use a new `idempotency_key` for each create, replacement, edit
+or comment reply. Reuse it only for an exact retry.
+For `create_file` and `update_file`, send exactly the source fields in one row.
+
+| Source | Fields on the Spaces write |
+| --- | --- |
+| Inline | `content`, `filename`, `content_type` |
+| Staged | `upload_id` |
+
+For a staged Spaces file, send `filename`, `size_bytes`, `content_type` and
+`sha256` to `create_upload`. Omit `content`, `filename` and `content_type`
+from the subsequent write. For a staged artifact, pass `upload_id` to
+`publish` and omit `content` and `format`.
+
+Stage a file only if the host can send the exact bytes to the supplied
+upload URL with the returned headers. Otherwise, ask the user to upload
+the file in Display and provide its link. Treat `upload_id` as a bearer
+token. Use it only for that upload and its matching write. Keep it, the
+URL and headers out of replies, logs, files and unrelated tools.
 Return the saved URL from Display. Never construct one from an ID.
 
 ## Find and read
@@ -62,5 +74,7 @@ match. Keep the revision fixed while reading ranges.
    cannot tell whether it succeeded.
 4. Read back the saved revision. Check the correction, original link and
    audience. Reply with `add_comment` and the root `parent_id` only on
-   threads the change addressed. Resolve threads only when requested.
+   threads the change addressed. For Spaces replies, include `file_id` and
+   `idempotency_key`. Omit the anchor and `base_revision`. Resolve threads
+   only when requested.
    Summarize the changes and list any feedback that still needs a decision.
