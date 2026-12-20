@@ -35,6 +35,12 @@ the source revision, manifest and both files together before updating the
 server bundle. The server ships its own copy. The installed skill archive
 and standalone download use the original `display-dev/` tree.
 
+Before deploying the bundle, verify that `main` contains its `sourceSha`.
+Use a merge commit to preserve a revision you already exported. If you
+squash or rebase the PR, export again from the merged revision on `main`.
+Compare the files and manifest with the reviewed export before updating
+the server bundle and its source link.
+
 ## Conditional references and standalone delivery
 
 Keep common decisions and authority boundaries in `display-dev/SKILL.md`.
