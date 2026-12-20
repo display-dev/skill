@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -71,4 +71,29 @@ test('requires a separate idempotency key for each Spaces create, replacement, e
   const guide = buildConnector().files['references/workflows.md'].replace(/\s+/g, ' ');
   assert.match(guide, /new `idempotency_key` for each create, replacement, edit or comment reply/);
   assert.match(guide, /same (?:`idempotency_key`|idempotency key) and exact inputs/);
+});
+
+test('both editions distinguish a saved revision from an audience comparison', () => {
+  const connector = buildConnector().files;
+  const installed = (file) => readFileSync(new URL('../display-dev/' + file, import.meta.url), 'utf8');
+  for (const entry of [connector['SKILL.md'], installed('SKILL.md')]) {
+    assert.match(entry, /only when the connected tool advertises it/);
+  }
+  for (const text of [connector['references/workflows.md'], installed('references/spaces.md')]) {
+    const guide = text.split('## Verify a Spaces save')[1].split('## ')[0].replace(/\s+/g, ' ');
+    assert.match(guide, /older servers, local tools.*omit the option and use ordinary authorized reads/);
+    assert.match(guide, /create_file.*verification.owner_only: true/);
+    assert.match(guide, /edit_file.*verification.url.*original link/);
+    assert.match(guide, /By default, call `get_file_access` after editing/);
+    assert.match(guide, /Only for an explicit comparison.*`get_file_access` before editing/);
+    assert.match(guide, /denied or incomplete baseline blocks the edit/);
+    assert.match(guide, /mismatch, denial or incomplete result and stop before replying/);
+    assert.match(guide, /explicitly requests .*content and link only.*Never switch to this path after a failed check/);
+    assert.match(guide, /Never repeat a confirmed write/);
+    assert.match(guide, /confirm no write occurred, omit `verify` once with the same key and other inputs/);
+    assert.match(guide, /Keep sharing settings as they are.*requires no pre-edit call/);
+    const workflow = text.replace(/\s+/g, ' ');
+    assert.match(workflow, /`read_file` for the current source and (base|use its `revision_id`)/);
+    assert.match(workflow, /after (those|all required) checks pass, reply/i);
+  }
 });

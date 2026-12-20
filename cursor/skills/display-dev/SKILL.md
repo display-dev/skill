@@ -91,6 +91,11 @@ There is no `dsp search-docs`.
 
 ## Work in Spaces
 
+For private HTML publication and exact HTML edits, follow the Spaces
+verification steps. Use `verify` only when the connected tool advertises it.
+Keep comment reads and replies separate. A failed check after a save
+does not authorize another write.
+
 For Spaces files, folders, sorting, sharing, access requests, history, or discussions, read [references/spaces.md](references/spaces.md). Also read it for Shared-Space management, key access, or member deactivation. Follow its native IDs, revision preconditions, destination previews, and retry rules. Do not use numbered artifact workflows to bypass a native denial.
 
 For finding, saving, using, marking, or removing a document template, read the Document templates section in [references/spaces.md](references/spaces.md).

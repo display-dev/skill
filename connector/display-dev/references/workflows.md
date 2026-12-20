@@ -42,6 +42,52 @@ token. Use it only for that upload and its matching write. Keep it, the
 URL and headers out of replies, logs, files and unrelated tools.
 Return the saved URL from Display. Never construct one from an ID.
 
+## Verify a Spaces save
+
+Check the connected tool's input schema for `verify` before sending it.
+Use `verify: true` only for a signed-in person working with standalone
+UTF-8 HTML that fits one ordinary `read_file` before and after the change
+(up to 65,536 bytes). For older servers, local tools, organization keys,
+other formats, staged sources, replacements or larger files, omit the
+option and use ordinary authorized reads.
+
+- **Private publication.** Preview the root of My Space with no extra grants.
+  Stop on a mismatch. Keep the same organization, parent and grants for
+  inline `create_file`. Check the returned ID, current revision, URL and
+  empty applied grants. Require `verification.verified: true`, the same URL
+  in `verification.url` and `verification.owner_only: true`. Empty grants
+  alone never prove privacy. For shared creation use ordinary reads.
+- **Exact correction.** Start with the original file ID and canonical URL.
+  Use `edit_file` for one unique replacement. Check the returned file ID,
+  revision, digest and replaced range. With `verification.verified: true`,
+  match `verification.url` to the original link. This confirms content and
+  link at the time of the check. For a private file also require
+  `verification.owner_only: true` or check access separately. Missing proof
+  never turns a private task into a shared one.
+- **Shared correction.** By default, call `get_file_access` after editing.
+  “Keep sharing settings as they are” requires no pre-edit call. Describe
+  current access. Only for an explicit comparison such as “Verify that the
+  same people still have access” also call `get_file_access` before editing.
+  Follow all pages. A denied or incomplete baseline blocks the edit.
+  Claim unchanged access only if both complete audiences match. Report a
+  mismatch, denial or incomplete result and stop before replying.
+- Only if the user explicitly requests **content and link only** for a
+  shared file, skip both audience reads. Say you left sharing settings
+  alone without claiming you checked access. Never switch to this path
+  after a failed check.
+
+A saved receipt with missing or false verification still means the write
+succeeded. Use only the missing checks. Read the saved bytes with `read_file`,
+confirm the current head, parent and link with `get_file`, or inspect access
+with `get_file_access`. Require complete evidence, including inherited access.
+Honor denials. Report uncertainty and stop before replying if any required
+check fails. Never repeat a confirmed write for proof. If the receipt is
+lost or the server rejects an advertised option, check state and history
+before recovery. If the schema rejected `verify` and you confirm no write
+occurred, omit `verify` once with the same key and other inputs, then use
+ordinary reads. For an uncertain outcome keep the same key and exact inputs.
+Stop if you cannot establish what happened.
+
 ## Find and read
 
 Use `search` for items and `search_docs` for Display help. Preserve the
@@ -58,10 +104,12 @@ match. Keep the revision fixed while reading ranges.
 ## Revise from comments
 
 1. Read `list_comments` on the original item. Follow the returned cursor
-   when present. In Spaces, read each relevant thread's replies separately
+   when present. In Spaces, list open roots. For relevant roots with replies, read them
    with `list_comments`, `file_id` and `thread_id`. Page through replies
    with the same filters. Keep root comment IDs and original anchors. Check
-   each requested correction against the current source.
+   each requested correction against the current source. For Spaces, call
+   `read_file` for the current source and base. Follow “Verify a Spaces save”
+   above, including the pre-edit check for a requested comparison.
 2. For one unique passage, use `edit_file` with `base_revision` in Spaces,
    or `edit` with `base_version` for an artifact. For a full replacement,
    read the complete source first. Use `update_file` with the same file ID
@@ -72,9 +120,10 @@ match. Keep the revision fixed while reading ranges.
    the change. Never just substitute the latest revision. On an uncertain
    result, inspect history and source before another write. Stop if you
    cannot tell whether it succeeded.
-4. Read back the saved revision. Check the correction, original link and
-   audience. Reply with `add_comment` and the root `parent_id` only on
+4. Check the saved correction, original link and required audience. Use
+   the Spaces verification steps above or read back the artifact.
+   Only after those checks pass, reply with `add_comment` and the root `parent_id` only on
    threads the change addressed. For Spaces replies, include `file_id` and
    `idempotency_key`. Omit the anchor and `base_revision`. Resolve threads
-   only when requested.
+   only when requested. A declined reply leaves the edit intact.
    Summarize the changes and list any feedback that still needs a decision.
