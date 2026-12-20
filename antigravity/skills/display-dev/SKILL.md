@@ -4,9 +4,9 @@ description: >
   Publish HTML/Markdown to Display, or work with Spaces files and folders.
   Use for sharing, browsing, sorting, search, bounded reads, exact edits,
   Word import, destination previews, document templates, uploads/downloads, history, Trash, access requests,
-  Shared-Space management, key access, member deactivation, comments, annotation screenshots, watches,
+  Shared-Space management, key access, member deactivation, comments, image attachments, annotation screenshots, watches,
   Inbox, notification preferences, Following, signup/claim, header visibility, or company domains.
-  Triggers include "publish this", "share with the org", "find a file", "find a folder",
+  Use for "publish this", "share with the org", "find a file", "find a folder",
   "import Word", "create a folder", "edit this passage", "inspect file history",
   "save as template", "use this template", "set header visibility", "collapse the document header by default",
   "respond to comments", "check my Inbox", "turn off update emails", or
@@ -427,7 +427,7 @@ source merely to make one bounded edit.
 
 ## Iterate from reviewer comments
 
-For a native file, follow the discussion procedure in [references/spaces.md](references/spaces.md). Use its `file_id`, current source revision, separate reply pages, and creation keys. The numbered artifact procedure below applies only to legacy artifacts. Never pass a native ID to that procedure.
+For a Spaces file, follow [references/spaces.md](references/spaces.md) to review discussions, attach images to comments or replies, and inspect uploaded images or annotation screenshots. Use its `file_id`, current source revision, separate reply pages, and creation keys. The numbered artifact procedure below applies only to legacy artifacts. Never pass a native ID to that procedure.
 
 Watch with the packaged stream helper when present:
 
