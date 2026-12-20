@@ -182,10 +182,10 @@ Before a root, obtain `base_revision` from an authorized current file read. A ho
 
 Call `add_comment` with `file_id`, a stable `idempotency_key` and either `body`, `attachments` or both. For a root, include `base_revision` and an optional `anchor`. For a reply, pass the root ID as `parent_id` and omit `base_revision` and `anchor`. Replies retain the root’s source context after later saves.
 
-Attach only images the user approved for the discussion audience. Email and Slack notifications can include previews. Choose up to three still PNG, JPEG or WebP images, each at most 5 MiB and 8192 pixels per side. Display strips metadata and may resize large images. Editing a posted message changes only its text.
+Attach only images the user approved for the discussion audience. Email and Slack notifications can include previews. Deleting the message cannot recall previews already delivered. Choose up to three still PNG, JPEG or WebP images, each at most 5 MiB and 8192 pixels per side. Display strips metadata and may resize large images. Editing a posted message changes only its text.
 
-- Hosted MCP takes an ordered array of objects in `attachments`, for example `[{"filename":"chart.png","content_type":"image/png","data_base64":"<base64 bytes>"}]`. Encode the file bytes as base64 without a data URL prefix. The entire JSON request must fit within 10 MiB after encoding.
-- Local MCP takes file paths in order, for example `attachments: ["./before.png", "./after.png"]`.
+- Hosted MCP takes an ordered array of objects in `attachments`, for example `[{"filename":"chart.png","content_type":"image/png","data_base64":"<base64 bytes>"}]`. Encode the file bytes as base64 without a data URL prefix. The entire JSON request must fit within 10 MiB after encoding. If it would exceed that limit, stop before posting and ask whether to use an authorized local MCP or CLI with the same account and files. Never silently omit images, split the post or re-encode the images.
+- For local MCP, pass absolute paths in order, for example `attachments: ["/path/to/before.png", "/path/to/after.png"]`. The server may resolve relative paths from a different directory.
 - With the CLI, repeat `--attachment` once per image. Listing returns metadata by default. Use `--download-attachments` to save all attached images on the returned page to an authorized directory. Existing files are never overwritten. Request other pages and threads separately.
 
 ```bash
