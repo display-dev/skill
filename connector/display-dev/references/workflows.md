@@ -68,12 +68,12 @@ option and use ordinary authorized reads.
   “Keep sharing settings as they are” requires no pre-edit call. Describe
   current access. Only for an explicit comparison such as “Verify that the
   same people still have access” also call `get_file_access` before editing.
-  Use the editor's connection for each check and follow all pages.
-  Treat inherited summaries, hidden keys and redacted entries as incomplete
-  even on the last page. A group or Company grant does not list its current
-  members. If you cannot verify who can open the file, treat the check as
-  incomplete. Matching grants alone cannot prove the same people still
-  have access.
+  For the default check, describe each visible group, Company or link
+  grant and its role without listing individual members. If the access
+  list is complete, these grants alone do not block a reply.
+  For a same-people comparison, stop if you cannot verify group or
+  Company membership or if anyone with the link has access. Matching
+  grants alone cannot prove the same people still have access.
   A denied or incomplete baseline blocks the edit.
   Claim unchanged access only if both complete audiences match. Report a
   mismatch, denial or incomplete result and stop before replying.
@@ -81,6 +81,18 @@ option and use ordinary authorized reads.
   shared file, skip both audience reads. Say you left sharing settings
   alone without claiming you checked access. Never switch to this path
   after a failed check.
+
+For private fallback and shared checks, use the editor's connection for
+each check and follow all pages. `get_file_access` omits email invitations
+on ancestor folders. Confirm the current parent with `get_file` unless
+you already have current evidence. A preview or earlier location is
+insufficient. If the parent is a verified Space root, no folder checks
+are needed. Otherwise use `get_folder` to trace the path to a known root.
+Check `get_folder_access` for invitations on each folder below the root,
+including the parent. Repeat for each required snapshot. Treat a missing
+ancestor, inherited summaries, hidden keys or redacted entries as
+incomplete, even on the last page. Never confirm privacy from an owner
+row alone.
 
 A saved receipt with missing or false verification still means the write
 succeeded. Use only the missing checks. Read the saved bytes with `read_file`,

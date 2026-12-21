@@ -86,9 +86,13 @@ test('both editions distinguish a saved revision from an audience comparison', (
     assert.match(guide, /edit_file.*verification.url.*original link/);
     assert.match(guide, /By default, call `get_file_access` after editing/);
     assert.match(guide, /Only for an explicit comparison.*`get_file_access` before editing/);
-    assert.match(guide, /Use the editor's connection for each check and follow all pages/);
+    assert.match(guide, /use the editor's connection for each check and follow all pages/);
     assert.match(guide, /inherited summaries.*redacted entries.*incomplete/);
-    assert.match(guide, /group or Company grant.*current members.*treat the check as incomplete/);
+    assert.match(guide, /default check.*group, Company or link.*without listing individual members.*do not block a reply/);
+    assert.match(guide, /same-people comparison, stop if you cannot verify group or Company membership.*anyone with the link/);
+    assert.match(guide, /private fallback and shared checks.*get_file_access.*omits email invitations/i);
+    assert.match(guide, /current parent.*get_file.*Space root.*get_folder.*get_folder_access/);
+    assert.match(guide, /each folder below the root.*missing ancestor.*incomplete.*Never confirm privacy from an owner row alone/);
     assert.match(guide, /matching grants alone cannot prove the same people still have access/i);
     assert.match(guide, /denied or incomplete baseline blocks the edit/);
     assert.match(guide, /mismatch, denial or incomplete result and stop before replying/);
