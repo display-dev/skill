@@ -84,6 +84,8 @@ for (const [edition, path] of [
     assert.match(guide, /same people.*Shared Space.*get_space_settings.*space_id.*before and after editing.*Space Manager/);
     assert.match(guide, /isMembersOnly.*true.*list_space_members.*root.*group/i);
     assert.match(guide, /Members only.*block.*without removing.*grant/i);
+    assert.match(guide, /both checks.*account status.*external sharing.*deactivated/i);
+    assert.match(guide, /active.*cannot prove.*eligibility.*missing evidence.*incomplete/i);
     assert.match(guide, /cannot verify eligibility.*settings.*denied.*stop before editing.*stop before replying/i);
     assert.match(guide, /both checks establish the same people and roles/);
   });

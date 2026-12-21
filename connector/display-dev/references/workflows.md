@@ -84,6 +84,12 @@ option and use ordinary authorized reads.
   Count only active root members, including verified members of eligible
   groups. A file or folder grant, Company access or a pending invitation
   does not establish Space membership. My Space has no such restriction.
+  At both checks, require current evidence of account status and any
+  applicable external sharing rules. A deactivated member or a blocked
+  guest can still have a grant. File grants, Space settings and even an
+  `active` Space member row cannot prove organization eligibility.
+  Treat missing evidence as incomplete. Report only the records you
+  verified. Never substitute a grant comparison for a request about people.
   For a same-people comparison, stop if you cannot verify group or
   Company membership or if anyone with the link has access. You cannot
   verify eligibility if the Space type or required settings are unknown
