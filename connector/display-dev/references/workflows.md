@@ -68,7 +68,13 @@ option and use ordinary authorized reads.
   “Keep sharing settings as they are” requires no pre-edit call. Describe
   current access. Only for an explicit comparison such as “Verify that the
   same people still have access” also call `get_file_access` before editing.
-  Follow all pages. A denied or incomplete baseline blocks the edit.
+  Use the editor's connection for each check and follow all pages.
+  Treat inherited summaries, hidden keys and redacted entries as incomplete
+  even on the last page. A group or Company grant does not list its current
+  members. If you cannot verify who can open the file, treat the check as
+  incomplete. Matching grants alone cannot prove the same people still
+  have access.
+  A denied or incomplete baseline blocks the edit.
   Claim unchanged access only if both complete audiences match. Report a
   mismatch, denial or incomplete result and stop before replying.
 - Only if the user explicitly requests **content and link only** for a
