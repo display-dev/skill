@@ -86,6 +86,7 @@ for (const [edition, path] of [
     assert.match(guide, /Members only.*block.*without removing.*grant/i);
     assert.match(guide, /both checks.*account status.*external sharing.*deactivated/i);
     assert.match(guide, /active.*cannot prove.*eligibility.*missing evidence.*incomplete/i);
+    assert.match(guide, /Display MCP alone.*stop before editing.*organization.*fresh.*after saving/i);
     assert.match(guide, /cannot verify eligibility.*settings.*denied.*stop before editing.*stop before replying/i);
     assert.match(guide, /both checks establish the same people and roles/);
   });

@@ -104,6 +104,10 @@ option and use ordinary authorized reads.
   applicable external sharing rules. A deactivated member or a blocked
   guest can still have a grant. File grants, Space settings and even an
   `active` Space member row cannot prove organization eligibility.
+  With Display MCP alone, stop before editing. Only proceed if the
+  editor already has authorized access to the organization's current
+  membership and sharing policy records. Use fresh records after saving.
+  Never request broader access or reuse the earlier snapshot.
   Treat missing evidence as incomplete. Report only the records you
   verified. Never substitute a grant comparison for a request about people.
   For a same-people comparison, stop if you cannot verify group or
