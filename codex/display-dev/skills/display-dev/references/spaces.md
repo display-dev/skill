@@ -81,18 +81,32 @@ option and use ordinary authorized reads.
   `verification.owner_only: true` or check access separately. Missing proof
   never turns a private task into a shared one.
 - **Shared correction.** By default, call `get_file_access` after editing.
-  “Keep sharing settings as they are” requires no pre-edit call. Describe
-  current access. Only for an explicit comparison such as “Verify that the
-  same people still have access” also call `get_file_access` before editing.
+  “Keep sharing settings as they are” requires no pre-edit call.
+  Only for an explicit comparison also call `get_file_access` before editing.
   For the default check, describe each visible group, Company or link
   grant and its role without listing individual members. If the access
   list is complete, these grants alone do not block a reply.
-  For a same-people comparison, stop if you cannot verify group or
-  Company membership or if anyone with the link has access. Matching
-  grants alone cannot prove the same people still have access.
+  If asked to compare recorded grants, compare recipients, roles and
+  invitations. For both checks, describe what is recorded. Do not claim
+  who can open the file from grants alone.
   A denied or incomplete baseline blocks the edit.
-  Claim unchanged access only if both complete audiences match. Report a
-  mismatch, denial or incomplete result and stop before replying.
+  Report a mismatch, denial or incomplete result and stop before replying.
+- **“Verify that the same people still have access.”** Matching grants
+  alone cannot prove the same people still have access. In a Shared Space,
+  call `get_space_settings` with the current root's `space_id` before and
+  after editing. This requires a Space Manager. Members only can block a reviewer
+  without removing their grant. Whenever `isMembersOnly` is true, page
+  through `list_space_members` for that Space using the same connection.
+  Count only active root members, including verified members of eligible
+  groups. A file or folder grant, Company access or a pending invitation
+  does not establish Space membership. My Space has no such restriction.
+  For a same-people comparison, stop if you cannot verify group or
+  Company membership or if anyone with the link has access. You cannot
+  verify eligibility if the Space type or required settings are unknown
+  or denied. For an incomplete baseline, stop before editing.
+  After a save, report any uncertainty or change and stop before replying.
+  Never change permissions to complete a check. Only confirm unchanged
+  access when both checks establish the same people and roles.
 - Only if the user explicitly requests **content and link only** for a
   shared file, skip both audience reads. Say you left sharing settings
   alone without claiming you checked access. Never switch to this path

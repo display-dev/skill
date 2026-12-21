@@ -73,6 +73,22 @@ test('requires a separate idempotency key for each Spaces create, replacement, e
   assert.match(guide, /same (?:`idempotency_key`|idempotency key) and exact inputs/);
 });
 
+for (const [edition, path] of [
+  ['connector', 'connector/display-dev/references/workflows.md'],
+  ['installed', 'display-dev/references/spaces.md'],
+]) {
+  test(edition + ' checks Members only even when file grants match', () => {
+    const text = readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+    const guide = text.split('## Verify a Spaces save')[1].split('## ')[0].replace(/\s+/g, ' ');
+    assert.match(guide, /compare recorded grants.*do not claim.*can open/i);
+    assert.match(guide, /same people.*Shared Space.*get_space_settings.*space_id.*before and after editing.*Space Manager/);
+    assert.match(guide, /isMembersOnly.*true.*list_space_members.*root.*group/i);
+    assert.match(guide, /Members only.*block.*without removing.*grant/i);
+    assert.match(guide, /cannot verify eligibility.*settings.*denied.*stop before editing.*stop before replying/i);
+    assert.match(guide, /both checks establish the same people and roles/);
+  });
+}
+
 test('both editions distinguish a saved revision from an audience comparison', () => {
   const connector = buildConnector().files;
   const installed = (file) => readFileSync(new URL('../display-dev/' + file, import.meta.url), 'utf8');
