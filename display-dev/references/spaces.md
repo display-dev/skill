@@ -92,7 +92,10 @@ option and use ordinary authorized reads.
   A denied or incomplete baseline blocks the edit.
   Report a mismatch, denial or incomplete result and stop before replying.
 - **“Verify that the same people still have access.”** Matching grants
-  alone cannot prove the same people still have access. In a Shared Space,
+  alone cannot prove the same people still have access. With Display MCP
+  alone, stop before editing. Before reading any sharing lists or settings,
+  confirm the editor already has authorized access to the organization's
+  current membership and sharing policy records. In a Shared Space,
   call `get_space_settings` with the current root's `space_id` before and
   after editing. This requires a Space Manager. Members only can block a reviewer
   without removing their grant. Whenever `isMembersOnly` is true, page
@@ -104,10 +107,8 @@ option and use ordinary authorized reads.
   applicable external sharing rules. A deactivated member or a blocked
   guest can still have a grant. File grants, Space settings and even an
   `active` Space member row cannot prove organization eligibility.
-  With Display MCP alone, stop before editing. Only proceed if the
-  editor already has authorized access to the organization's current
-  membership and sharing policy records. Use fresh records after saving.
-  Never request broader access or reuse the earlier snapshot.
+  Use fresh records after saving. Never request broader access or
+  reuse the earlier snapshot.
   Treat missing evidence as incomplete. Report only the records you
   verified. Never substitute a grant comparison for a request about people.
   For a same-people comparison, stop if you cannot verify group or
