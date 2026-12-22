@@ -21,6 +21,11 @@ Ask only when the target, correction or intended audience is unclear.
 - To revise, use the existing item and its current revision. Preserve its
   link and audience. Verify the saved change and identify unresolved feedback.
 
+For private HTML publication and exact HTML edits, follow the Spaces
+verification steps. Use `verify` only when the connected tool advertises it.
+Keep comment reads and replies separate. A failed check after a save
+does not authorize another write.
+
 Check `isError` first. Use `structuredContent` when available. For a tool
 with an output schema and only text results, parse the first text block as
 JSON once. A failed response can follow a successful write. Check the saved

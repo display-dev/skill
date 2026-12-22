@@ -91,9 +91,14 @@ There is no `dsp search-docs`.
 
 ## Work in Spaces
 
-For Spaces files, folders, sorting, sharing, access requests, history, or discussions, read [references/spaces.md](references/spaces.md). Also read it for Shared-Space management, key access, or member deactivation. Follow its native IDs, revision preconditions, destination previews, and retry rules. Do not use numbered artifact workflows to bypass a native denial.
+Read [references/spaces.md](references/spaces.md) for files, folders, sorting,
+sharing, access requests, history, discussions, Shared-Space management, key
+access and member deactivation. Follow its IDs, revision checks, previews and
+retry rules. Never bypass a denial through artifact tools. For HTML saves,
+use `verify` only when the connected tool advertises it.
 
-For finding, saving, using, marking, or removing a document template, read the Document templates section in [references/spaces.md](references/spaces.md).
+For finding, saving, using, marking or removing a document template, see
+Document templates in the same reference.
 
 ## Inbox, Preferences, and Following
 
