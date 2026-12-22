@@ -38,9 +38,31 @@ from the subsequent write. For a staged artifact, pass `upload_id` to
 Stage a file only if the host can send the exact bytes to the supplied
 upload URL with the returned headers. Otherwise, ask the user to upload
 the file in Display and provide its link. Treat `upload_id` as a bearer
-token. Use it only for that upload and its matching write. Keep it, the
+token. Use it only for that upload, its renewal and its matching write. Keep it, the
 URL and headers out of replies, logs, files and unrelated tools.
 Return the saved URL from Display. Never construct one from an ID.
+
+## Resume a multipart Spaces upload
+
+For eligible general files over 50 MB, include `transfer_mode: "multipart"`
+in `create_upload`. For replacements, include the original `file_id`.
+Use this flow only if the connected tool and host support it. Legacy
+`publish` uses a single transfer.
+
+1. PUT raw slices to `upload_url?partNumber=N` in order, starting at 1.
+   Use the returned headers and `part_size_bytes` except for the final
+   remainder. Retry a part with identical bytes and number. POST an empty
+   body to `complete_url` with the same bearer. Replay a lost completion.
+2. On interruption and before saving, repeat the same `create_upload`
+   request with the previous `upload_id` as `resume_upload_id`. Recheck
+   size and SHA-256 if the source was reselected. Use the new 15-minute
+   ticket. Skip `uploaded_parts`. If `completed` is true, skip transfer
+   and completion. Renewal requires retained staging and is available
+   only within one day of starting.
+3. Save with the fresh `upload_id`. If the response is lost, retry the
+   exact write before renewing. Keep the original `idempotency_key` and
+   replacement `base_revision`. Check the saved result before starting over.
+   Stop if the source changed or access or storage was denied.
 
 ## Verify a Spaces save
 

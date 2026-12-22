@@ -157,7 +157,7 @@ The CLI uses `--created-by <userId>` and `--include-creators` on the matching ex
 
 Call `preview_file_creation` or `preview_folder_creation` before creating. Confirm the intended destination and audience. Omitted destination means the caller's My Space only where the tool explicitly supports it. Do not guess another parent after denial. Preserve explicit initial grants; `[]` adds no direct grants but does not remove inherited access.
 
-For a native file, call `create_file` with exactly one supported source, the correct media type, the destination, and a stable `idempotency_key`. Local MCP accepts `file_path`; hosted MCP accepts inline source or a staged `upload_id`. For staged source, call `create_upload` and transfer only the selected bytes using its exact URL and headers. Never put an inaccessible local path into a hosted tool call. The legacy staged-upload reference covers legacy `publish`; follow the native tool schema for native finalization.
+For a native file, call `create_file` with exactly one supported source, the correct media type, the destination, and a stable `idempotency_key`. Local MCP accepts `file_path`; hosted MCP accepts inline source or a staged `upload_id`. For staged source, call `create_upload` and transfer only the selected bytes using its exact URL and headers. Never put an inaccessible local path into a hosted tool call. Follow [staged uploads](staged-upload.md) for native multipart transfer, renewal and commit recovery.
 
 CLI example after a reviewed preview:
 

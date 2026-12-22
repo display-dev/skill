@@ -55,14 +55,12 @@ the packaged helpers or installed `dsp` CLI.
   its config, construct authorization headers, extract its token, or set or
   rewrite `DISPLAYDEV_API_URL`.
 - Treat `upload_id` returned by remote MCP as a temporary bearer capability.
-  The fixed `upload_url` is not secret. The initiating MCP client, model, and
-  code-execution trace may contain both while performing the transfer. Do not
-  repeat the bearer or source in final/shared output, a generated artifact, a
-  durable file, or an unrelated tool call. Use the bearer only in the exact
-  upload request and the exact matching finalization: legacy `publish`, or native
-  `create_file`/`update_file` when the issued ticket admits that action. Preserve
-  its intended target, base revision, source bytes, and request identity. Never
-  reuse the bearer for another target or action; discard it after reconciliation.
+  The initiating client, model and execution trace may see it. Keep the
+  bearer and source out of final replies, shared output, generated artifacts,
+  durable files and unrelated calls. Use it only for the matching transfer, renewal and
+  finalization (`publish`, `create_file` or `update_file` as authorized).
+  Preserve the target, base revision, bytes and request identity. Discard
+  the bearer after reconciliation.
 
 ## Requirements and current documentation
 
@@ -152,7 +150,7 @@ publish_displaydev_anonymous() {
 
   curl -sS -X POST 'https://api.display.dev/v1/public/artifacts' \
     -H 'X-Client-Type: cli' \
-    -H 'X-Client-Source: display-dev-skill@0.11.2' \
+    -H 'X-Client-Source: display-dev-skill@0.11.3' \
     -F "file=@$file"
 }
 
@@ -183,8 +181,8 @@ Use the helper when present:
 Or use the installed CLI directly:
 
 ```bash
-dsp publish --client-source display-dev-skill@0.11.2 "/absolute/path/draft.html" --name "Q1 draft"
-dsp publish --client-source display-dev-skill@0.11.2 "/absolute/path/report.html" --name "Q1 report" --visibility company
+dsp publish --client-source display-dev-skill@0.11.3 "/absolute/path/draft.html" --name "Q1 draft"
+dsp publish --client-source display-dev-skill@0.11.3 "/absolute/path/report.html" --name "Q1 report" --visibility company
 ```
 
 Authenticated output prints the canonical artifact URL. Report that exact URL;
@@ -225,17 +223,19 @@ remain recorded while access is restricted, so re-enabling can restore access.
 
 ### Publish an existing or large file through remote MCP
 
+For Space files, use a local path with the CLI or local MCP. For hosted MCP,
+read [staged uploads](references/staged-upload.md) before calling
+`create_upload` or resuming a multipart transfer.
+
 Prefer inline `publish(content=...)` for small HTML or Markdown values generated
-in the current conversation. Use this staged workflow only when all of these are
-true:
+in the current conversation. Stage a legacy artifact only when all of these hold.
 
 - an authorized bundled remote MCP exposes both `create_upload` and `publish`;
 - the raw `.html` or `.md` file already exists in code execution, or its size
   approaches the safe inline tool-call ceiling; and
 - the code-execution environment can send HTTPS requests to `api.display.dev`.
 
-When these prerequisites hold, read [references/staged-upload.md](references/staged-upload.md)
-before calling `create_upload`.
+Read the legacy procedure in the same guide before calling `create_upload`.
 
 If the tools are absent or `api.display.dev` is unreachable, use `dsp publish`
 where the file exists, ask the user to publish through the dashboard, or use
@@ -274,7 +274,7 @@ ask for, read, or relay the sign-in code. Tell the user to run this in their
 own terminal:
 
 ```text
-dsp login --client-source display-dev-skill@0.11.2
+dsp login --client-source display-dev-skill@0.11.3
 ```
 
 The CLI asks for the email address and then for the six-digit code it emails;
@@ -314,8 +314,8 @@ Use only the audience the user requested:
 ./scripts/share.sh <shortId> --add-users "alice@example.com,bob@example.com"
 
 # Direct installed-CLI equivalents:
-dsp share --client-source display-dev-skill@0.11.2 <shortId> --visibility company
-dsp share --client-source display-dev-skill@0.11.2 <shortId> --add-users "alice@example.com,bob@example.com"
+dsp share --client-source display-dev-skill@0.11.3 <shortId> --visibility company
+dsp share --client-source display-dev-skill@0.11.3 <shortId> --add-users "alice@example.com,bob@example.com"
 ```
 
 Private is available to user-scoped callers. Service keys and
@@ -346,7 +346,7 @@ operation key.
 Use the installed CLI when MCP `make_copy` is unavailable:
 
 ```bash
-dsp make-copy --client-source display-dev-skill@0.11.2 <shortId>[@<version>] \
+dsp make-copy --client-source display-dev-skill@0.11.3 <shortId>[@<version>] \
   --name "Copy of Q1 report" --visibility company \
   --share reviewer@example.com --json
 ```
@@ -389,11 +389,11 @@ Use available, authorized MCP tools:
 Installed-CLI equivalents are:
 
 ```bash
-dsp list --client-source display-dev-skill@0.11.2
-dsp search --client-source display-dev-skill@0.11.2 "quarterly"
-dsp get-metadata --client-source display-dev-skill@0.11.2 <shortId>
-dsp search --client-source display-dev-skill@0.11.2 "exact text" --in <shortId>@<version>
-dsp read --client-source display-dev-skill@0.11.2 <shortId>@<version> --offset <bytes> --limit <bytes>
+dsp list --client-source display-dev-skill@0.11.3
+dsp search --client-source display-dev-skill@0.11.3 "quarterly"
+dsp get-metadata --client-source display-dev-skill@0.11.3 <shortId>
+dsp search --client-source display-dev-skill@0.11.3 "exact text" --in <shortId>@<version>
+dsp read --client-source display-dev-skill@0.11.3 <shortId>@<version> --offset <bytes> --limit <bytes>
 ```
 
 Use `get_metadata` or `dsp get-metadata`, not the removed `get` interface or
@@ -416,7 +416,7 @@ edit { short_id, base_version, old_text, new_text }
 Or use the installed CLI:
 
 ```bash
-dsp edit --client-source display-dev-skill@0.11.2 <shortId> \
+dsp edit --client-source display-dev-skill@0.11.3 <shortId> \
   --base-version <version> --old "exact old text" --new "replacement text"
 ```
 
@@ -446,7 +446,7 @@ Watch with the packaged stream helper when present:
 Or list through the installed CLI:
 
 ```bash
-dsp comment --client-source display-dev-skill@0.11.2 list --artifact <shortId> --status all
+dsp comment --client-source display-dev-skill@0.11.3 list --artifact <shortId> --status all
 ```
 
 Keep the complete returned `anchor` and `createdOnVersion` with each thread.
@@ -476,7 +476,7 @@ publish the same artifact with optimistic concurrency:
 ```bash
 ./scripts/publish.sh "/exact/source/path.html" --id <shortId> --base-version <version>
 # or:
-dsp publish --client-source display-dev-skill@0.11.2 "/exact/source/path.html" --id <shortId> --base-version <version>
+dsp publish --client-source display-dev-skill@0.11.3 "/exact/source/path.html" --id <shortId> --base-version <version>
 ```
 
 Then reply to or resolve only that artifact's thread:
@@ -486,8 +486,8 @@ Then reply to or resolve only that artifact's thread:
 ./scripts/thread-resolve.sh --root <rootCommentId>
 
 # Direct installed-CLI equivalents:
-dsp comment --client-source display-dev-skill@0.11.2 add --artifact <shortId> --parent <rootCommentId> --body "Addressed in vN."
-dsp thread --client-source display-dev-skill@0.11.2 resolve <rootCommentId>
+dsp comment --client-source display-dev-skill@0.11.3 add --artifact <shortId> --parent <rootCommentId> --body "Addressed in vN."
+dsp thread --client-source display-dev-skill@0.11.3 resolve <rootCommentId>
 ```
 
 On a version conflict, inspect the newly current version with `get_metadata`,
