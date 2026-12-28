@@ -91,7 +91,9 @@ add or update root `info.json`, so check its `entry` separately.
 ## Resume a multipart upload
 
 For eligible general files and HTML ZIPs over 50 MB, include `transfer_mode: "multipart"`
-in `create_upload`. If you supplied `file_id`, reuse it on renewal.
+in `create_upload`. For replacements, set `file_id` on the first upload request
+to the existing Spaces file’s ID or the artifact’s `short_id`. Reuse the same
+`file_id` on renewal.
 Use this flow only if the connected tool and host support it.
 
 1. PUT raw slices to `upload_url?partNumber=N` in order, starting at 1.
