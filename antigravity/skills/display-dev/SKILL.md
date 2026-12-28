@@ -89,8 +89,9 @@ There is no `dsp search-docs`.
 
 ## HTML with supporting files
 
-Follow [the HTML workflow](references/spaces.md) for a folder or `.html.zip`.
-Send the whole Page when publishing assets. A single HTML update keeps existing assets.
+For a folder or `.html.zip`, [follow the HTML workflow](references/spaces.md).
+Keep the saved opening page and assets. Check every file.
+The Claude publish guard skips ZIPs.
 
 ## Work in Spaces
 

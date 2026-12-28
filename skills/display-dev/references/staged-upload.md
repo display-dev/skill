@@ -3,14 +3,15 @@
 ## Choose the upload for multi-file HTML
 
 Stage a prepared `.html.zip`. Select the transfer by ZIP byte length.
-The extracted files must also fit the destination limit of 10 MB on Free
-or 150 MiB (157,286,400 bytes) on Solo, Team and Business.
+Both the ZIP and its extracted files must fit the destination plan’s limit.
+Free allows 10 MB. Legacy Solo, Legacy Pro and standard Enterprise allow
+50 MB. Current Solo, Team and Business allow 150 MiB (157,286,400 bytes).
 
 | Final action | Inputs to `create_upload` |
 | --- | --- |
 | `create_file` or `update_file` at any size | Use the native fields below with `content_type: "application/vnd.display.html+zip"`. |
 | `publish` up to 50 MB, including updates | Only `filename` ending in `.html.zip` and `size_bytes`. Follow the single-transfer procedure below. |
-| `publish` above 50 MB | Use the same HTML media type, `filename`, `size_bytes`, lowercase hex `sha256` and `transfer_mode: "multipart"`. Include the destination `file_id` for an update. |
+| `publish` above 50 MB | Use the same HTML media type, `filename`, `size_bytes`, lowercase hex `sha256` and `transfer_mode: "multipart"`. For an artifact update, set `file_id` to the same value as `short_id` on `publish`. |
 
 For a multipart `publish`, follow steps 2 and 3 below, then go to step 3
 under **Artifact publishing**. Use a fresh upload for each new version.
@@ -55,8 +56,9 @@ and replies. Use code execution with access to the first-party API.
    after confirming the write did not commit. Stop if the source changed
    or access or storage was denied.
 5. For exact bytes use `export_file` or `dsp file export <fileId> --output <path>`.
-   For HTML ZIPs, compare the entry, paths and extracted bytes. For ordinary
-   files, check the saved length and digest against the source.
+   For HTML ZIPs, compare the paths and extracted bytes of the supplied files.
+   Display may add or update root `info.json`, so check its `entry` separately.
+   For ordinary files, check the saved length and digest against the source.
 
 ## Artifact publishing
 

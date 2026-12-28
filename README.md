@@ -173,7 +173,7 @@ For organizations that use Spaces, the skill covers destination previews, file a
 
 Read `display-dev/references/spaces.md` for current access, credential limits and retry rules. The skill never installs or updates the CLI without approval.
 
-The Claude publish guard scans supported legacy publish inputs. It does not scan every native create/update, staged upload or sharing action.
+The Claude publish guard scans supported text inputs. It skips ZIPs, including `.html.zip`, and does not cover every native create, update, staged upload or sharing action. Check the files before publishing.
 
 ## Import Word files
 

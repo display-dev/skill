@@ -51,8 +51,15 @@ page. Use the requested page, the saved choice in root `info.json`, root
 `index.html`, or the only HTML file, in that order. Ask if still ambiguous.
 Never substitute just the opening page when transfer is unavailable.
 
-Choose the upload by ZIP size. The extracted files must also fit 10 MB
-on Free or 150 MiB (157,286,400 bytes) on Solo, Team and Business.
+Measure the ZIP’s exact byte length for `size_bytes` and transfer selection.
+Both the ZIP and its extracted files must fit the destination plan’s limit.
+Free allows 10 MB. Legacy Solo, Legacy Pro
+and standard Enterprise allow 50 MB. Current Solo, Team and Business allow
+150 MiB (157,286,400 bytes).
+
+A public link from a signed-in account still uses that account’s destination
+plan. Anonymous publishing limits both the ZIP and its extracted files to
+50 MB each. The anonymous remote tool accepts inline content only.
 
 - **Spaces at any size.** Use the staged fields above with
   `content_type: "application/vnd.display.html+zip"`. For a folder, pass
@@ -64,23 +71,27 @@ on Free or 150 MiB (157,286,400 bytes) on Solo, Team and Business.
   Up to 50 MB pass only `filename` ending in `.html.zip` and `size_bytes`
   to `create_upload`, even for updates. Above 50 MB use multipart with
   the filename, size, HTML ZIP media type and lowercase hex `sha256`.
-  Include the destination `file_id` for a multipart update. Call `publish`
-  with `upload_id` and, for updates, `short_id` and `base_version`.
+  For a multipart artifact update, set `file_id` on `create_upload` to the
+  same value as `short_id` on `publish`. Call `publish` with `upload_id`
+  and, for updates, `short_id` and `base_version`.
   Use a fresh upload for each new version.
 
 A single HTML update keeps all supporting files. For an opening-page edit
 with `update_file`, send one HTML file with `source_mode: "entry"` and omit
-`entry_path`. To remove or change a supporting file, send the complete
+`entry_path`. To remove or change a supporting file, start from a full export
+of the current revision unless you know the supplied ZIP matches it. Keep
+the root `info.json` or select the same opening page again. Send the complete
 revised ZIP. To switch to standalone HTML, send one HTML
 file with `source_mode: "replace"` on `update_file`. Preserve the original
 `base_revision` and request key for an exact retry. In Spaces, use
 `read_file` for the opening page and `export_file` for the entire Page.
-Compare the entry, paths and extracted bytes when checking an export.
+Compare the paths and extracted bytes of the supplied files. Display may
+add or update root `info.json`, so check its `entry` separately.
 
 ## Resume a multipart upload
 
 For eligible general files and HTML ZIPs over 50 MB, include `transfer_mode: "multipart"`
-in `create_upload`. For replacements, include the original `file_id`.
+in `create_upload`. If you supplied `file_id`, reuse it on renewal.
 Use this flow only if the connected tool and host support it.
 
 1. PUT raw slices to `upload_url?partNumber=N` in order, starting at 1.
