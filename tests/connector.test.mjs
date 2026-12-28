@@ -124,3 +124,31 @@ test('both editions distinguish a saved revision from an audience comparison', (
     assert.match(workflow, /after (those|all required) checks pass, reply/i);
   }
 });
+
+test('both editions distinguish HTML ZIP publishing from entry-only edits', () => {
+  const installed = (file) => readFileSync(new URL('../display-dev/' + file, import.meta.url), 'utf8');
+  const spaces = installed('references/spaces.md');
+  assert.match(spaces, /dsp file create .*--entry/);
+  assert.match(spaces, /dsp file update .*--base-revision/);
+  const entryEdit = spaces.split('\n').find(line => line.includes('--source-mode entry'));
+  assert.match(entryEdit, /dsp file update .*--content-type text\/html/);
+  assert.doesNotMatch(entryEdit, /--entry\b/);
+  assert.match(spaces, /--source-mode replace/);
+  assert.match(spaces, /dsp file export .*\.html\.zip/);
+
+  const connector = buildConnector().files;
+  for (const [entry, references] of [
+    [installed('SKILL.md'), spaces + '\n' + installed('references/staged-upload.md')],
+    [connector['SKILL.md'], connector['references/workflows.md']],
+  ]) {
+    assert.match(entry, /multi-file HTML/i);
+    const guide = references.replace(/\s+/g, ' ');
+    assert.match(guide, /application\/vnd\.display\.html\+zip/);
+    assert.match(guide, /only `filename` ending in `\.html\.zip` and `size_bytes`/i);
+    assert.match(guide, /above 50 MB.{0,220}multipart/i);
+    assert.doesNotMatch(guide, /`publish` uses a single transfer/);
+    assert.match(guide, /`entry_path`/);
+    assert.match(guide, /`source_mode: "replace"`/);
+    assert.match(guide, /`read_file`.{0,110}opening page.{0,40}`export_file`/);
+  }
+});

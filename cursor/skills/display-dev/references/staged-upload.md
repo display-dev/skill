@@ -1,5 +1,21 @@
 # Staged remote MCP upload
 
+## Choose the upload for multi-file HTML
+
+Stage a prepared `.html.zip`. Select the transfer by ZIP byte length.
+The extracted files must also fit the destination limit of 10 MB on Free
+or 150 MiB (157,286,400 bytes) on Solo, Team and Business.
+
+| Final action | Inputs to `create_upload` |
+| --- | --- |
+| `create_file` or `update_file` at any size | Use the native fields below with `content_type: "application/vnd.display.html+zip"`. |
+| `publish` up to 50 MB, including updates | Only `filename` ending in `.html.zip` and `size_bytes`. Follow the single-transfer procedure below. |
+| `publish` above 50 MB | Use the same HTML media type, `filename`, `size_bytes`, lowercase hex `sha256` and `transfer_mode: "multipart"`. Include the destination `file_id` for an update. |
+
+For a multipart `publish`, follow steps 2 and 3 below, then go to step 3
+under **Artifact publishing**. Use a fresh upload for each new version.
+If a write is uncertain, check the saved result before starting over.
+
 ## Native Space files
 
 Use a file path for large files with `dsp file create`, `dsp file update` or
@@ -11,8 +27,9 @@ audience and exact source. Keep credentials and temporary URLs out of logs
 and replies. Use code execution with access to the first-party API.
 
 1. Call `create_upload` with `filename`, `content_type`, exact `size_bytes` and
-   lowercase hex `sha256`. For eligible general files over 50 MB, include
-   `transfer_mode: "multipart"` and, for replacement, the original `file_id`.
+   lowercase hex `sha256`. For a folder, use the same `parent_id` here and on
+   `create_file`. For a replacement, pass the original `file_id` instead.
+   For eligible files and HTML ZIPs over 50 MB, add `transfer_mode: "multipart"`.
    For a single transfer, PUT the raw bytes once using the supplied URL and headers.
 2. For multipart, PUT raw slices in order to `upload_url?partNumber=N` using
    the required headers. Start at 1. Use `part_size_bytes` until the last
@@ -38,11 +55,13 @@ and replies. Use code execution with access to the first-party API.
    after confirming the write did not commit. Stop if the source changed
    or access or storage was denied.
 5. For exact bytes use `export_file` or `dsp file export <fileId> --output <path>`.
-   Check the saved length and digest against the source.
+   For HTML ZIPs, compare the entry, paths and extracted bytes. For ordinary
+   files, check the saved length and digest against the source.
 
-## Legacy HTML and Markdown publishing
+## Artifact publishing
 
-Use this single-transfer procedure only for `publish`.
+Use this procedure for single-transfer `publish`. For HTML ZIPs above 50 MB,
+start with the multipart steps above.
 
 1. Measure the raw file byte length without reading its contents into the
    conversation. Call `create_upload` with the basename and exact `size_bytes`.
@@ -58,7 +77,10 @@ Use this single-transfer procedure only for `publish`.
 4. Report the canonical artifact URL and relevant publish result. Do not repeat
    the upload bearer or source. Discard the upload ID.
 
-The capability expires after 15 minutes. Do not finalize the same staged create concurrently. If `publish` returns `upload_unavailable`, start again with a new
+The capability expires after 15 minutes.
+Do not finalize the same staged create concurrently.
+For a single transfer, if `publish` returns `upload_unavailable`, check the
+saved version first. If no write occurred, start again with a new
 `create_upload` without inferring or revealing whether expiry, ticket validity,
 organization binding, or a missing object caused it. If it returns
 `upload_size_mismatch`, report that exact mismatch, measure the raw file again,

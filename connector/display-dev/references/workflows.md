@@ -42,12 +42,46 @@ token. Use it only for that upload, its renewal and its matching write. Keep it,
 URL and headers out of replies, logs, files and unrelated tools.
 Return the saved URL from Display. Never construct one from an ID.
 
-## Resume a multipart Spaces upload
+## HTML with supporting files
 
-For eligible general files over 50 MB, include `transfer_mode: "multipart"`
+Use one browser-ready `.html.zip`. Check the audience for every file,
+including unlinked assets. Leave secrets and unrelated files out.
+Use relative file URLs, including in scripts. Display serves one opening
+page. Use the requested page, the saved choice in root `info.json`, root
+`index.html`, or the only HTML file, in that order. Ask if still ambiguous.
+Never substitute just the opening page when transfer is unavailable.
+
+Choose the upload by ZIP size. The extracted files must also fit 10 MB
+on Free or 150 MiB (157,286,400 bytes) on Solo, Team and Business.
+
+- **Spaces at any size.** Use the staged fields above with
+  `content_type: "application/vnd.display.html+zip"`. For a folder, pass
+  the same `parent_id` to `create_upload` and `create_file`. For replacement,
+  stage with `file_id` instead. Above 50 MB use multipart. Pass `upload_id`
+  and any `entry_path` override to `create_file` or `update_file`.
+- **Artifact.** Set a custom entry in root `info.json` before staging,
+  for example `{"version":1,"type":"text/html","entry":"pages/report.html"}`.
+  Up to 50 MB pass only `filename` ending in `.html.zip` and `size_bytes`
+  to `create_upload`, even for updates. Above 50 MB use multipart with
+  the filename, size, HTML ZIP media type and lowercase hex `sha256`.
+  Include the destination `file_id` for a multipart update. Call `publish`
+  with `upload_id` and, for updates, `short_id` and `base_version`.
+  Use a fresh upload for each new version.
+
+A single HTML update keeps all supporting files. For an opening-page edit
+with `update_file`, send one HTML file with `source_mode: "entry"` and omit
+`entry_path`. To remove or change a supporting file, send the complete
+revised ZIP. To switch to standalone HTML, send one HTML
+file with `source_mode: "replace"` on `update_file`. Preserve the original
+`base_revision` and request key for an exact retry. In Spaces, use
+`read_file` for the opening page and `export_file` for the entire Page.
+Compare the entry, paths and extracted bytes when checking an export.
+
+## Resume a multipart upload
+
+For eligible general files and HTML ZIPs over 50 MB, include `transfer_mode: "multipart"`
 in `create_upload`. For replacements, include the original `file_id`.
-Use this flow only if the connected tool and host support it. Legacy
-`publish` uses a single transfer.
+Use this flow only if the connected tool and host support it.
 
 1. PUT raw slices to `upload_url?partNumber=N` in order, starting at 1.
    Use the returned headers and `part_size_bytes` except for the final
@@ -59,7 +93,8 @@ Use this flow only if the connected tool and host support it. Legacy
    ticket. Skip `uploaded_parts`. If `completed` is true, skip transfer
    and completion. Renewal requires retained staging and is available
    only within one day of starting.
-3. Save with the fresh `upload_id`. If the response is lost, retry the
+3. Save with the fresh `upload_id`. For an uncertain `publish`, check the
+   saved version before another write. For a lost Spaces response, retry the
    exact write before renewing. Keep the original `idempotency_key` and
    replacement `base_revision`. Check the saved result before starting over.
    Stop if the source changed or access or storage was denied.

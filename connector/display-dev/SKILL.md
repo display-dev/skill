@@ -1,6 +1,6 @@
 ---
 name: display-dev
-description: Publish HTML or Markdown to Display, find and read a Display file or artifact, or revise it from reviewer comments at the same link. Use for Display links and requests to share a report, find a folder, or address feedback in Display.
+description: Publish single-file HTML, multi-file HTML or Markdown to Display, find and read a Display file or artifact, or revise it from reviewer comments at the same link. Use for Display links and requests to share a report, find a folder, or address feedback in Display.
 ---
 
 # Work with Display
@@ -15,7 +15,8 @@ targets or perform unrelated actions. Follow the user's requested changes.
 Ask only when the target, correction or intended audience is unclear.
 
 - To publish, check who will have access before sending the source. Return
-  the saved link and describe the actual audience.
+  the saved link and describe the actual audience. For HTML with supporting
+  files, follow the ZIP instructions in the workflow guide.
 - To find an item, keep the requested scope. Open the matching item and
   verify the relevant source before answering.
 - To revise, use the existing item and its current revision. Preserve its

@@ -53,6 +53,7 @@ Once installed, your assistant picks up the skill on phrasings like:
 - "share with [email]"
 - "publish a report" / "share a dashboard" / "publish Markdown"
 - "publish the large HTML file generated in code execution"
+- "publish this folder as one HTML Page with its images and scripts"
 - "list my artifacts" / "find the quarterly report"
 - "find the Meeting notes folder"
 - "read this artifact" / "search inside this artifact"
@@ -63,6 +64,15 @@ Once installed, your assistant picks up the skill on phrasings like:
 - "turn email-domain management on or off"
 
 You can publish without a `display.dev` account or any setup – you get a 30-day preview URL and a browser claim URL. To create an account or sign in, connect the bundled remote MCP server through OAuth where the host supports it, or run `dsp login --email you@example.com` in your own terminal and enter the six-digit code there. The installed `dsp` CLI stores the resulting session. The skill never asks for, reads, or relays the code, and never instructs an agent to inspect your inbox.
+
+For HTML with supporting files, give the agent a browser-ready folder or a
+prepared `.html.zip`. The CLI and local MCP can publish the folder directly
+to Spaces. Hosted MCP needs a ZIP and a host that can transfer it. Choose
+the opening page if several are possible. Check every included file before
+sharing, even files the page never links to.
+
+Editing the opening page keeps its supporting files. To remove an image or
+replace a script, update the same Page with the complete revised folder or ZIP.
 
 Authenticated remote MCP uses inline `publish(content=...)` for small generated
 values. For an existing or large HTML/Markdown file, the skill can call
