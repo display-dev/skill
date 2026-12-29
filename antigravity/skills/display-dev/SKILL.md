@@ -229,6 +229,10 @@ remain recorded while access is restricted, so re-enabling can restore access.
 
 ### Publish an existing or large file through remote MCP
 
+For Spaces, check [the attachment workflow](references/spaces.md) before
+staging. Use `file` only when the host supplies it on `create_file` or
+`update_file`. Local MCP uses `file_path`.
+
 Read [staged uploads](references/staged-upload.md) before `create_upload`.
 
 Prefer inline `publish(content=...)` for small HTML or Markdown values generated

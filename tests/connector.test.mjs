@@ -152,3 +152,17 @@ test('both editions distinguish HTML ZIP publishing from entry-only edits', () =
     assert.match(guide, /`read_file`.{0,110}opening page.{0,40}`export_file`/);
   }
 });
+
+test('keeps host attachments distinct from staging and covers exact retries', () => {
+  const { files } = buildConnector();
+  for (const guide of [files['references/workflows.md'],
+    readFileSync(new URL('../display-dev/references/spaces.md', import.meta.url), 'utf8')]) {
+    assert.match(guide, /host supports file uploads/);
+    assert.match(guide, /Otherwise omit `file`/);
+    assert.match(guide, /report\.html\.zip.*`create_file`/);
+    assert.match(guide, /new ZIP to `update_file`/);
+    assert.match(guide, /original\s+`base_revision`.*`idempotency_key`/);
+    assert.match(guide, /\.textpack/);
+  }
+  assert.doesNotMatch(files['references/workflows.md'], /file_path/);
+});

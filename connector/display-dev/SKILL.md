@@ -1,6 +1,6 @@
 ---
 name: display-dev
-description: Publish single-file HTML, multi-file HTML or Markdown to Display, find and read a Display file or artifact, or revise it from reviewer comments at the same link. Use for Display links and requests to share a report, find a folder, or address feedback in Display.
+description: Publish single-file HTML, multi-file HTML or Markdown to Display, find and read a Display file or artifact, or revise it from reviewer comments at the same link. Use for Display links and requests to save an attached file, share a report, find a folder, or address feedback in Display.
 ---
 
 # Work with Display

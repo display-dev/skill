@@ -29,6 +29,26 @@ For `create_file` and `update_file`, send exactly the source fields in one row.
 | --- | --- |
 | Inline | `content`, `filename`, `content_type` |
 | Staged | `upload_id` |
+| Host attachment | `file` |
+
+When the hosted tool lists `file` and the host supports file uploads, attach
+the selected file directly. Let the host supply `file` and complete the
+transfer. Never invent file metadata, paste a local path, expose a transfer
+URL or handle `requestState` yourself. Otherwise omit `file` and choose an
+available source. A transfer alone does not confirm a save.
+
+For example, attach `report.html.zip` to `create_file` with
+`entry_path: "pages/report.html"`. To replace the tree at the same link,
+attach the new ZIP to `update_file` with the original `file_id`, current
+`base_revision` and a new `idempotency_key`. A single HTML file keeps
+supporting files by default. Use `source_mode: "replace"` to remove them
+only when requested. An attached Markdown file replaces the whole document.
+To keep images, edit the Markdown text inline or attach a complete `.textpack`.
+
+If the save result is lost, get approval to retry the same operation with
+the same bytes, filename, media type, destination, options, original
+`base_revision` (for replacement) and `idempotency_key`. Display can return
+the saved revision without another upload. Never retry with a new key.
 
 For a staged Spaces file, send `filename`, `size_bytes`, `content_type` and
 `sha256` to `create_upload`. Omit `content`, `filename` and `content_type`
@@ -61,7 +81,8 @@ A public link from a signed-in account still uses that account’s destination
 plan. Anonymous publishing limits both the ZIP and its extracted files to
 50 MB each. The anonymous remote tool accepts inline content only.
 
-- **Spaces at any size.** Use the staged fields above with
+- **Spaces with host uploads.** Attach the ZIP as described above.
+- **Spaces with staging.** Use the staged fields above with
   `content_type: "application/vnd.display.html+zip"`. For a folder, pass
   the same `parent_id` to `create_upload` and `create_file`. For replacement,
   stage with `file_id` instead. Above 50 MB use multipart. Pass `upload_id`
