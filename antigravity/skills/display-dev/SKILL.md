@@ -98,7 +98,8 @@ The Claude publish guard skips ZIPs.
 Read [references/spaces.md](references/spaces.md) for files, folders, sorting,
 sharing, access requests, history, discussions, Shared-Space management, key
 access and member deactivation. Follow its IDs, revision checks, previews and
-retry rules. Never bypass a denial through artifact tools. For HTML saves,
+retry rules. Never bypass a denial through artifact tools. Use `file` only for
+host-supplied attachments. For HTML saves,
 use `verify` only when the connected tool advertises it.
 
 For finding, saving, using, marking or removing a document template, see
@@ -228,10 +229,6 @@ restriction stays in effect until a current Owner changes it in the dashboard. E
 remain recorded while access is restricted, so re-enabling can restore access.
 
 ### Publish an existing or large file through remote MCP
-
-For Spaces, check [the attachment workflow](references/spaces.md) before
-staging. Use `file` only when the host supplies it on `create_file` or
-`update_file`. Local MCP uses `file_path`.
 
 Read [staged uploads](references/staged-upload.md) before `create_upload`.
 
