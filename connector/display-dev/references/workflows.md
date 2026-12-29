@@ -45,10 +45,21 @@ supporting files by default. Use `source_mode: "replace"` to remove them
 only when requested. An attached Markdown file replaces the whole document.
 To keep images, edit the Markdown text inline or attach a complete `.textpack`.
 
-If the save result is lost, get approval to retry the same operation with
-the same bytes, filename, media type, destination, options, original
+If the save result is lost, retry only within 24 hours of the original
+attempt and with user approval. Keep the same credential, bytes, filename,
+media type, destination, options, original
 `base_revision` (for replacement) and `idempotency_key`. Display can return
 the saved revision without another upload. Never retry with a new key.
+After 24 hours, even the same key can create a duplicate. Check the
+destination and version history before considering a new write. If the
+outcome is still unclear, stop.
+
+Display checks generic `.textpack` files sent as ZIP or octet-stream for
+Markdown content up to the archive limit (about 66.3 MB). If the save
+explicitly rejects an ordinary file over 50 MB with a 50 MB limit, use
+multipart staging only if the file qualifies and the user wants to store
+it as an ordinary file. Never use this fallback for an uncertain save or
+an explicit Markdown package.
 
 For a staged Spaces file, send `filename`, `size_bytes`, `content_type` and
 `sha256` to `create_upload`. Omit `content`, `filename` and `content_type`
@@ -129,8 +140,9 @@ Use this flow only if the connected tool and host support it.
    only within one day of starting.
 3. Save with the fresh `upload_id`. For an uncertain `publish`, check the
    saved version before another write. For a lost Spaces response, retry the
-   exact write before renewing. Keep the original `idempotency_key` and
-   replacement `base_revision`. Check the saved result before starting over.
+   exact write only within 24 hours of the original attempt, before renewing.
+   Keep the original `idempotency_key` and replacement `base_revision`.
+   Check the saved result before starting over.
    Stop if the source changed or access or storage was denied.
 
 ## Verify a Spaces save

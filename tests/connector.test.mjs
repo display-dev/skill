@@ -166,3 +166,17 @@ test('keeps host attachments distinct from staging and covers exact retries', ()
   }
   assert.doesNotMatch(files['references/workflows.md'], /file_path/);
 });
+
+test('bounds attachment retries and limits multipart fallback to a definitive size refusal', () => {
+  const { files } = buildConnector();
+  for (const guide of [files['references/workflows.md'],
+    readFileSync(new URL('../display-dev/references/spaces.md', import.meta.url), 'utf8')]) {
+    const text = guide.replace(/\s+/g, ' ');
+    assert.match(text, /If the save result is lost, retry only within 24 hours of the original attempt and with user approval/);
+    assert.match(text, /After 24 hours, even the same key can create a duplicate\. Check the destination and version history/);
+    assert.match(text, /generic `\.textpack`.{0,100}archive limit.{0,100}explicitly rejects.{0,100}50 MB limit, use multipart staging/);
+    assert.match(text, /Never use this fallback for an uncertain save or an explicit Markdown package/);
+  }
+  assert.match(files['references/workflows.md'].replace(/\s+/g, ' '),
+    /lost Spaces response, retry the exact write only within 24 hours of the original attempt/);
+});
