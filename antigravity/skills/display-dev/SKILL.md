@@ -98,7 +98,8 @@ The Claude publish guard skips ZIPs.
 Read [references/spaces.md](references/spaces.md) for files, folders, sorting,
 sharing, access requests, history, discussions, Shared-Space management, key
 access and member deactivation. Follow its IDs, revision checks, previews and
-retry rules. Never bypass a denial through artifact tools. For HTML saves,
+retry rules. Never bypass a denial through artifact tools. Use `file` only for
+host-supplied attachments. For HTML saves,
 use `verify` only when the connected tool advertises it.
 
 For finding, saving, using, marking or removing a document template, see
